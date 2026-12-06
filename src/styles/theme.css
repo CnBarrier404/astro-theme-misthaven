@@ -75,10 +75,10 @@
   --spacing-layout-width-wide: calc(100% - 8rem);
 
   --background-image-hero-mobile: linear-gradient(
-    0deg,
-    rgba(249, 247, 243, 0.98) 0%,
-    rgba(249, 247, 243, 0.9) 38%,
-    rgba(249, 247, 243, 0.08) 76%
+    to bottom,
+    transparent 50%,
+    color-mix(in srgb, var(--color-hero) 84%, transparent) 66%,
+    color-mix(in srgb, var(--color-hero) 96%, transparent) 80%
   );
   --background-image-hero-wide: linear-gradient(
     90deg,
@@ -92,8 +92,6 @@
     radial-gradient(circle at 80% 16%, rgba(114, 170, 170, 0.14), transparent 23rem),
     linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(244, 249, 248, 0.94));
 
-  --text-hero-title: clamp(1.75rem, 8vw, 2.125rem);
-  --text-hero-title--line-height: 1.5;
   --text-hero-wide: clamp(2.75rem, 3.5vw, 3.5rem);
   --text-hero-wide--line-height: 1.42;
   --text-page-title: clamp(1.625rem, 3vw, 2.125rem);
@@ -155,12 +153,6 @@
     --color-shadow: rgba(0, 0, 0, 0.42);
     --color-spoiler-particle: rgba(245, 243, 239, 0.98);
     --color-spoiler-particle-soft: rgba(207, 204, 198, 0.86);
-    --background-image-hero-mobile: linear-gradient(
-      0deg,
-      rgba(26, 34, 35, 0.98) 0%,
-      rgba(26, 34, 35, 0.9) 38%,
-      rgba(26, 34, 35, 0.08) 76%
-    );
     --background-image-hero-wide: linear-gradient(
       90deg,
       rgba(26, 34, 35, 0.98) 0%,

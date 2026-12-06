@@ -17,16 +17,16 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@expressive-code/plugin-line-numbers": "^0.44.4",
     "@resvg/resvg-js": "^2.6.2",
     "artalk": "^2.10.1",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-expressive-code": "^0.44.4",
     "ec-lang-logo": "^1.1.0",
     "expressive-code-collapsible": "^1.1.0",
-    "satori": "^0.63.2"
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -35,7 +35,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.5",
     "astro-icon": "^1.2.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "satteri": "^0.11.7",

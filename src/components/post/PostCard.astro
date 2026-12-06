@@ -21,13 +21,16 @@ const href = getPostHref(post);
 const cover = await resolvePostCover(post);
 ---
 
-<article class="group relative flex flex-col gap-3 px-5 py-6 tablet:col-span-full tablet:grid tablet:grid-cols-subgrid tablet:gap-x-5 tablet:p-0">
+<article
+  class:list={[
+    "group relative flex flex-col gap-3 px-5 pb-6 tablet:col-span-full tablet:grid tablet:grid-cols-subgrid tablet:gap-x-5 tablet:p-0",
+    cover ? "pt-5" : "pt-6",
+  ]}
+>
   <div
     class:list={[
-      "flex min-w-0 flex-col gap-3 tablet:grid tablet:grid-cols-subgrid tablet:gap-x-5 tablet:py-7 tablet:ps-8",
-      cover
-        ? "tablet:col-span-4 tablet:min-h-52 tablet:content-center wide:min-h-56"
-        : "tablet:col-span-full tablet:content-start tablet:pe-8",
+      "flex min-w-0 flex-col gap-3 tablet:grid tablet:min-h-56 tablet:grid-cols-subgrid tablet:content-center tablet:gap-x-5 tablet:py-7 tablet:ps-8",
+      cover ? "tablet:col-span-4" : "tablet:col-span-full tablet:pe-8",
     ]}
   >
     <h2 class="m-0 text-lg leading-7 font-semibold tablet:col-span-full tablet:text-post-card-title">
@@ -75,7 +78,7 @@ const cover = await resolvePostCover(post);
     )}
   </div>
   {cover && (
-    <div class="tablet:relative tablet:col-start-5 tablet:my-4 tablet:me-4">
+    <div class="order-first tablet:relative tablet:order-none tablet:col-start-5 tablet:my-4 tablet:me-4">
       <Image
         class="aspect-2/1 w-full rounded-lg object-cover tablet:absolute tablet:inset-0 tablet:size-full"
         src={cover}

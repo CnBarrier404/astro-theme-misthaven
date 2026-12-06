@@ -2,6 +2,7 @@
 import CommentSection from "@/components/comments/CommentSection.astro";
 import PostEndMatter from "@/components/post/PostEndMatter.astro";
 import PostFloatingActions from "@/components/post/PostFloatingActions.astro";
+import PostImagePreview from "@/components/post/PostImagePreview.astro";
 import PostMeta from "@/components/post/PostMeta.astro";
 import PostOutdatedWarning from "@/components/post/PostOutdatedWarning.astro";
 import TableOfContents from "@/components/post/TableOfContents.astro";
@@ -73,9 +74,11 @@ const readingContentId = "post-reading-content";
 
         <TableOfContents headings={headings} variant="inline" />
 
-        <ReadingBody>
-          <slot />
-        </ReadingBody>
+        <PostImagePreview>
+          <ReadingBody>
+            <slot />
+          </ReadingBody>
+        </PostImagePreview>
       </Card>
 
       <PostEndMatter previousPost={previousPost} nextPost={nextPost} />

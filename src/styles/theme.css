@@ -41,6 +41,11 @@
   --color-selection-bg: rgba(57, 124, 130, 0.22);
   --color-selection-text: #263b3d;
   --color-overlay: rgba(22, 30, 31, 0.46);
+  --color-image-preview-overlay: rgba(22, 30, 31, 0.7);
+  --color-image-preview-control: rgba(22, 30, 31, 0.55);
+  --color-image-preview-control-hover: rgba(22, 30, 31, 0.75);
+  --color-image-preview-control-border: transparent;
+  --color-image-preview-control-text: #fdfdfc;
   --color-shadow: rgba(28, 45, 46, 0.14);
   --color-spoiler-particle: rgba(18, 18, 18, 0.98);
   --color-spoiler-particle-soft: rgba(52, 52, 52, 0.86);
@@ -144,6 +149,9 @@
     --color-selection-bg: rgba(114, 178, 180, 0.28);
     --color-selection-text: #f3f1ed;
     --color-overlay: rgba(0, 0, 0, 0.64);
+    --color-image-preview-control: rgba(110, 124, 127, 0.48);
+    --color-image-preview-control-hover: rgba(124, 138, 142, 0.65);
+    --color-image-preview-control-border: rgba(253, 253, 252, 0.4);
     --color-shadow: rgba(0, 0, 0, 0.42);
     --color-spoiler-particle: rgba(245, 243, 239, 0.98);
     --color-spoiler-particle-soft: rgba(207, 204, 198, 0.86);

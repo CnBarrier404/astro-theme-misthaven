@@ -1,0 +1,87 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { I18nKey, t } from "@/i18n";
+
+const dialogId = "post-image-preview";
+const controlClass =
+  "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-image-preview-control-border bg-image-preview-control text-sm font-medium text-image-preview-control-text hover:bg-image-preview-control-hover";
+---
+
+<post-image-preview class="contents">
+  <slot />
+  <dialog
+    id={dialogId}
+    class:list={[
+      "m-auto max-w-[95dvw] overflow-visible bg-transparent p-0 backdrop:bg-image-preview-overlay tablet:max-w-[90dvw]",
+      "motion-safe:scale-95 motion-safe:opacity-0 motion-safe:transition-[opacity,scale,display,overlay] motion-safe:transition-discrete motion-safe:duration-150 motion-safe:ease-linear motion-safe:open:scale-100 motion-safe:open:opacity-100 motion-safe:starting:open:scale-95 motion-safe:starting:open:opacity-0",
+      "motion-safe:backdrop:opacity-0 motion-safe:backdrop:transition-[opacity,display,overlay] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-150 motion-safe:backdrop:ease-linear motion-safe:open:backdrop:opacity-100 motion-safe:starting:open:backdrop:opacity-0",
+    ]}
+    aria-label={t(I18nKey.postImagePreview)}
+    data-trigger-label={t(I18nKey.postImagePreviewFor)}
+  >
+    <div class="mb-2 flex items-center justify-end gap-2">
+      <a class:list={[controlClass, "px-3"]} target="_blank" rel="noopener" data-image-full>
+        {t(I18nKey.postImageOpenFull)}
+      </a>
+      <button
+        type="button"
+        class:list={[controlClass, "w-10"]}
+        aria-label={t(I18nKey.postImagePreviewClose)}
+        autofocus
+        data-image-close
+      >
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+    <img class="mx-auto h-auto max-h-[80dvh] w-auto max-w-full rounded-lg" alt="" />
+  </dialog>
+</post-image-preview>
+
+<script>
+  function setupImagePreview() {
+    const preview = document.querySelector("post-image-preview");
+    const dialog = preview?.querySelector("dialog");
+    const previewImage = dialog?.querySelector("img");
+    const fullImageLink = dialog?.querySelector<HTMLAnchorElement>("[data-image-full]");
+    const closeButton = dialog?.querySelector<HTMLButtonElement>("[data-image-close]");
+    if (!dialog || !previewImage || !fullImageLink || !closeButton || !preview) return;
+
+    const triggerLabel = dialog.dataset.triggerLabel ?? "";
+    const fallbackLabel = dialog.getAttribute("aria-label") ?? "";
+
+    for (const image of preview.querySelectorAll<HTMLImageElement>(".prose-content img")) {
+      const media = image.closest("picture") ?? image;
+      if (media.closest('a[href], button, [role="button"]') || !(image.src || image.currentSrc)) continue;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className =
+        "mx-auto block min-h-10 min-w-10 max-w-full cursor-zoom-in rounded-lg focus-visible:-outline-offset-2";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", dialog.id);
+      trigger.setAttribute(
+        "aria-label",
+        image.alt.trim() ? triggerLabel.replace("{alt}", () => image.alt) : fallbackLabel,
+      );
+      media.before(trigger);
+      trigger.append(media);
+
+      trigger.addEventListener("click", () => {
+        const source = image.src || image.currentSrc;
+        previewImage.alt = image.alt;
+        previewImage.src = source;
+        fullImageLink.href = source;
+        trigger.focus({ preventScroll: true });
+        dialog.showModal();
+      });
+    }
+
+    closeButton.onclick = () => dialog.close();
+    dialog.onclick = (event) => {
+      if (event.target === dialog) dialog.close();
+    };
+  }
+
+  setupImagePreview();
+  document.addEventListener("astro:page-load", setupImagePreview);
+</script>

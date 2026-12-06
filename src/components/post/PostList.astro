@@ -27,7 +27,7 @@ const { posts, ariaLabel, class: className, id, limit = posts.length } = Astro.p
   <Card
     as="ol"
     class:list={[
-      "m-0 list-none divide-y divide-border overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)] tablet:gap-x-5",
+      "m-0 list-none divide-y divide-border overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(26%,20rem)] tablet:gap-x-5 wide:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(32%,24rem)]",
       className,
     ]}
     aria-label={ariaLabel}

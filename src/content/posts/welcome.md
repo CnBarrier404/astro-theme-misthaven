@@ -5,6 +5,7 @@ publishedAt: 9999-12-31
 updatedAt: 9999-12-31
 category: "示例"
 tags: ["Misthaven", "主题预览", "开始"]
+cover: "welcome-cover.jpg"
 draft: false
 ---
 

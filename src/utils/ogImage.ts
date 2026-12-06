@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { dirname, extname, join } from "node:path";
+import { extname, join } from "node:path";
 
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
@@ -9,7 +9,7 @@ import { createElement, type CSSProperties } from "satori/jsx";
 import { fontConfig } from "@/config/fontConfig";
 import { siteConfig } from "@/config/siteConfig";
 import type { FontDefinition } from "@/types/fontConfig";
-import { getSiteAssetPath } from "@/utils/assetPaths";
+import { getPostCoverPath, getSiteAssetPath } from "@/utils/assetPaths";
 import { ogImageSize } from "@/utils/ogMetadata";
 import { formatPostDate } from "@/utils/postDates";
 import type { PostEntry } from "@/utils/posts";
@@ -107,15 +107,13 @@ function resolveHeroBackground(): string {
  * otherwise falls back to the configured hero image (light, then dark).
  */
 function resolvePostBackground(post: PostEntry): string {
-  const cover = post.data.cover;
+  const cover = getPostCoverPath(post);
 
-  if (cover?.trim()) {
-    const postDirectory = post.filePath ? dirname(post.filePath) : dirname(post.id);
-    const coverSegments = cover.trim().replaceAll("\\", "/").split("/").filter(Boolean);
-    const coverPath = join(PROJECT_ROOT, postDirectory, ...coverSegments);
+  if (cover) {
+    const coverPath = join(PROJECT_ROOT, cover);
 
     if (existsSync(coverPath)) return coverPath;
-    console.warn(`[og-image] Cover not found for "${post.id}": ${cover}; falling back to the hero image.`);
+    console.warn(`[og-image] Cover not found for "${post.id}": ${post.data.cover}; falling back to the hero image.`);
   }
 
   return resolveHeroBackground();

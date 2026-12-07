@@ -37,7 +37,7 @@
     }
 
     & a {
-      color: var(--color-accent-strong);
+      color: var(--color-link);
       text-decoration: underline;
       text-decoration-color: var(--color-link-underline);
       text-underline-offset: 0.25rem;
@@ -67,7 +67,7 @@
     & blockquote {
       margin: 1.5rem 0;
       padding: 1rem 1.25rem;
-      color: var(--color-prose-quote);
+      color: var(--color-text-soft);
       background: transparent;
       border-inline-start: 0.25rem solid var(--color-prose-quote-border);
       border-radius: 0;
@@ -83,8 +83,8 @@
       border-radius: var(--radius-lg);
 
       &[data-callout="note"] {
-        --prose-callout-color: var(--color-prose-quote-border);
-        --prose-callout-background: var(--color-accent-soft);
+        --prose-callout-color: var(--color-muted);
+        --prose-callout-background: var(--color-surface-hover);
       }
 
       &[data-callout="tip"] {
@@ -188,7 +188,7 @@
     }
 
     & th {
-      background: var(--color-table-header);
+      background: var(--color-surface-hover);
     }
 
     & hr {
@@ -286,15 +286,14 @@
     background-color: var(--color-surface);
     border-color: var(--color-border-control);
     border-radius: var(--radius-full);
-    color: var(--color-accent-strong);
+    color: var(--color-text-soft);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25rem;
 
     &:hover {
-      background-color: var(--color-accent-soft);
-      border-color: var(--color-accent);
-      color: var(--color-accent-strong);
+      background-color: var(--color-surface-hover);
+      color: var(--color-text);
     }
 
     &:focus-visible {

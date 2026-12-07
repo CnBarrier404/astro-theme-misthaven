@@ -30,7 +30,7 @@ const menuId = "mobile-navigation";
 
 <nav
   class:list={[
-    "w-44 rounded-panel border border-border bg-panel p-1 text-text wide:hidden",
+    "w-44 rounded-panel border border-border bg-surface p-1 text-text wide:hidden",
     anchoredPopoverClass,
     popoverMotionClass,
   ]}
@@ -42,7 +42,7 @@ const menuId = "mobile-navigation";
 >
   {items.map(({ href, label, icon, isActive }) => (
     <a
-      class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap text-text-soft transition-colors hover:bg-accent-soft hover:text-accent-strong focus-visible:bg-accent-soft focus-visible:text-accent-strong focus-visible:outline-hidden aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-strong"
+      class="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap text-text-soft transition-colors hover:bg-surface-hover hover:text-text focus-visible:-outline-offset-2 aria-[current=page]:bg-surface-selected aria-[current=page]:text-text aria-[current=page]:hover:underline"
       href={href}
       aria-current={isActive ? "page" : undefined}
     >

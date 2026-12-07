@@ -26,7 +26,7 @@ const isSheet = variant === "sheet";
 >
   <div
     class:list={[
-      "flex items-center gap-2 rounded-panel border border-border bg-surface/90 px-3 text-text-soft transition focus-within:border-focus-ring/40 focus-within:ring-3 focus-within:ring-focus-ring/10",
+      "flex items-center gap-2 rounded-panel border border-border bg-surface/90 ps-3 pe-2 text-text-soft transition-colors hover:border-border-strong has-[input:focus-visible]:border-focus-ring",
       isSheet ? "h-11 min-w-0 flex-1" : "h-10 w-72 max-w-full",
     ]}
   >
@@ -48,7 +48,7 @@ const isSheet = variant === "sheet";
       aria-expanded="false"
     />
     <button
-      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-accent-strong transition-colors hover:bg-accent-soft focus-visible:bg-accent-soft focus-visible:outline-hidden"
+      class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-md text-text-soft transition-colors hover:bg-surface-hover hover:text-text focus-visible:-outline-offset-2"
       type="button"
       aria-label={t(I18nKey.searchClear)}
       data-search-clear
@@ -81,13 +81,13 @@ const isSheet = variant === "sheet";
   <template>
     <li role="option">
       <a
-        class="block rounded-panel px-3 py-3 transition-colors hover:bg-accent-soft focus:bg-accent-soft focus:outline-hidden in-aria-selected:bg-accent-soft"
+        class="block rounded-panel px-3 py-3 transition-colors hover:bg-surface-hover focus-visible:-outline-offset-2 in-aria-selected:bg-surface-selected"
         tabindex="-1"
       >
         <span class="block text-sm font-semibold text-text" data-result-title></span>
         <span class="mt-1 line-clamp-2 block text-sm leading-6 text-text-soft" data-result-description></span>
         <span class="mt-2 flex items-center gap-2 text-xs text-muted">
-          <span class="rounded-panel bg-accent-soft px-2 py-1 text-accent-strong" data-result-category></span>
+          <span data-result-category></span>
           <time data-result-date></time>
         </span>
       </a>

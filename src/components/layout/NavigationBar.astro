@@ -25,7 +25,7 @@ const navigationItems = navigationConfig.map((item) => {
 
 <header class="mx-auto flex h-18 w-full max-w-chrome items-center gap-2 px-4 tablet:gap-5 tablet:px-6 wide:px-18">
   <a
-    class="min-w-0 truncate text-lg font-semibold text-accent-strong underline-offset-4 hover:underline tablet:shrink-0 tablet:text-xl"
+    class="min-w-0 truncate text-lg font-semibold text-text underline-offset-4 hover:underline tablet:shrink-0 tablet:text-xl"
     href={homeHref}
   >
     {siteConfig.title}
@@ -38,15 +38,17 @@ const navigationItems = navigationConfig.map((item) => {
     {navigationItems.map(({ href, icon, label, isActive }) => (
       <a
         class:list={[
-          "relative isolate inline-flex h-10 items-center gap-2 rounded-panel px-3 text-sm font-semibold whitespace-nowrap text-text-soft transition-colors hover:text-accent-strong",
-          !isActive && "hover:bg-accent-soft/50",
+          "relative isolate inline-flex h-10 items-center gap-2 rounded-panel px-3 text-sm font-semibold whitespace-nowrap transition-colors",
+          isActive
+            ? "text-text underline-offset-4 hover:underline"
+            : "text-text-soft hover:bg-surface-hover hover:text-text",
         ]}
         href={href}
         aria-current={isActive ? "page" : undefined}
       >
         {isActive && (
           <span
-            class="absolute inset-0 -z-10 rounded-panel bg-accent-soft"
+            class="absolute inset-0 -z-10 rounded-panel bg-surface-selected"
             data-navigation-indicator
             aria-hidden="true"
           />

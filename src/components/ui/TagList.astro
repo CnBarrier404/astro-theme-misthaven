@@ -15,10 +15,10 @@ const { tags, ariaLabel, class: className, variant = "pill" } = Astro.props;
   {tags.map((tag) => (
     <a
       class:list={[
-        "inline-flex items-center transition-colors hover:text-accent-strong",
+        "inline-flex items-center transition-colors hover:text-text",
         variant === "text"
           ? "min-h-10 text-sm text-text-soft underline decoration-link-underline underline-offset-4 hover:decoration-current"
-          : "min-h-6 rounded-md bg-border/50 px-2 text-xs text-muted hover:bg-accent-soft tablet:min-h-7 tablet:px-3 tablet:text-sm",
+          : "min-h-6 rounded-md bg-surface-hover px-2 text-xs text-muted hover:bg-surface-selected tablet:min-h-7 tablet:px-3 tablet:text-sm",
       ]}
       href={getTagHref(tag)}
     >

@@ -22,12 +22,9 @@ const PUBLIC_DIRECTORY = join(PROJECT_ROOT, "public");
 const CARD_COLORS = {
   page: "#fdfdfc",
   text: "#3a3a3a",
-  textSoft: "#626765",
-  muted: "#6e7371",
-  mutedLight: "#717674",
-  accent: "#397c82",
-  accentStrong: "#2f6970",
-  accentSoft: "#e9f2f1",
+  textSoft: "#626460",
+  muted: "#666862",
+  categoryBackground: "#eaece8",
   coral: "#e98989",
 } as const;
 
@@ -193,40 +190,7 @@ function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string
         right: 0,
         bottom: 0,
         background:
-          "linear-gradient(105deg, rgba(253,253,252,0.97) 0%, rgba(253,253,252,0.92) 36%, rgba(253,253,252,0.66) 66%, rgba(253,253,252,0.34) 100%)",
-      },
-    }),
-    element("div", {
-      style: {
-        position: "absolute",
-        width: 300,
-        height: 300,
-        borderRadius: 9999,
-        backgroundColor: "rgba(57,124,130,0.10)",
-        top: -110,
-        right: -70,
-      },
-    }),
-    element("div", {
-      style: {
-        position: "absolute",
-        width: 420,
-        height: 420,
-        borderRadius: 9999,
-        backgroundColor: "rgba(233,137,137,0.09)",
-        bottom: -170,
-        right: -120,
-      },
-    }),
-    element("div", {
-      style: {
-        position: "absolute",
-        width: 180,
-        height: 180,
-        borderRadius: 9999,
-        backgroundColor: "rgba(255,255,255,0.5)",
-        bottom: 40,
-        right: 160,
+          "linear-gradient(105deg, rgba(253,253,252,0.97) 0%, rgba(253,253,252,0.94) 36%, rgba(253,253,252,0.86) 72%, rgba(253,253,252,0.34) 100%)",
       },
     }),
     element(
@@ -247,55 +211,47 @@ function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string
       element(
         "div",
         { style: { display: "flex", alignItems: "center", gap: 14 } },
-        element("div", { style: { width: 14, height: 14, borderRadius: 7, backgroundColor: CARD_COLORS.accent } }),
+        element("div", { style: { width: 14, height: 14, borderRadius: 7, backgroundColor: CARD_COLORS.coral } }),
         element(
           "div",
-          { style: { display: "flex", fontSize: 26, fontWeight: 700, color: CARD_COLORS.accentStrong } },
+          { style: { display: "flex", fontSize: 26, fontWeight: 700, color: CARD_COLORS.text } },
           siteConfig.title,
+        ),
+        element(
+          "div",
+          { style: { display: "flex", marginLeft: 4, fontSize: 20, color: CARD_COLORS.muted } },
+          siteHostname,
         ),
       ),
       element(
         "div",
-        { style: { display: "flex", alignItems: "flex-start", gap: 22 } },
-        element("div", {
-          style: {
-            width: 6,
-            height: 88,
-            borderRadius: 3,
-            backgroundColor: CARD_COLORS.accent,
-            marginTop: 8,
-          },
-        }),
+        { style: { display: "flex", flexDirection: "column", maxWidth: 860 } },
         element(
           "div",
-          { style: { display: "flex", flexDirection: "column", maxWidth: 860 } },
-          element(
-            "div",
-            {
-              style: {
-                display: "flex",
-                fontSize,
-                fontWeight: 700,
-                lineHeight: 1.3,
-                color: CARD_COLORS.text,
-              },
+          {
+            style: {
+              display: "flex",
+              fontSize,
+              fontWeight: 700,
+              lineHeight: 1.3,
+              color: CARD_COLORS.text,
             },
-            truncatedTitle,
-          ),
-          element(
-            "div",
-            {
-              style: {
-                display: "flex",
-                marginTop: 26,
-                fontSize: 27,
-                lineHeight: 1.55,
-                color: CARD_COLORS.textSoft,
-                maxWidth: 820,
-              },
+          },
+          truncatedTitle,
+        ),
+        element(
+          "div",
+          {
+            style: {
+              display: "flex",
+              marginTop: 26,
+              fontSize: 27,
+              lineHeight: 1.55,
+              color: CARD_COLORS.textSoft,
+              maxWidth: 820,
             },
-            truncatedDescription,
-          ),
+          },
+          truncatedDescription,
         ),
       ),
       element(
@@ -313,27 +269,15 @@ function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string
               display: "flex",
               padding: "7px 18px",
               borderRadius: 9999,
-              backgroundColor: CARD_COLORS.accentSoft,
+              backgroundColor: CARD_COLORS.categoryBackground,
               fontSize: 21,
               fontWeight: 700,
-              color: CARD_COLORS.accentStrong,
+              color: CARD_COLORS.textSoft,
             },
           },
           category,
         ),
-        tagText && element("div", { style: { display: "flex", fontSize: 20, color: CARD_COLORS.mutedLight } }, tagText),
-        element(
-          "div",
-          {
-            style: {
-              display: "flex",
-              marginLeft: "auto",
-              fontSize: 20,
-              color: CARD_COLORS.mutedLight,
-            },
-          },
-          siteHostname,
-        ),
+        tagText && element("div", { style: { display: "flex", fontSize: 20, color: CARD_COLORS.muted } }, tagText),
       ),
     ),
   );

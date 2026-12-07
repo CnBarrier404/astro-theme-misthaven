@@ -15,7 +15,7 @@ const credits = [
     {footerConfig.links.map((item, index) => {
       return (
         <>
-          <a class="transition-colors hover:text-accent-strong" href={item.href}>
+          <a class="underline-offset-4 hover:underline" href={item.href}>
             {t(item.labelKey)}
           </a>
           {index < footerConfig.links.length - 1 && <span aria-hidden="true">|</span>}
@@ -30,7 +30,7 @@ const credits = [
       <>
         {index > 0 && " & "}
         <a
-          class="font-semibold text-text-soft transition-colors hover:text-accent-strong"
+          class="font-semibold text-text-soft underline-offset-4 hover:underline"
           href={href}
           target="_blank"
           rel="noreferrer"

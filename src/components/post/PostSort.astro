@@ -18,7 +18,7 @@ const options = [
 
 <post-sort class="relative flex-none" data-target={targetId}>
   <button
-    class="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-panel border border-border bg-panel px-4 text-sm text-text-soft transition-colors hover:border-border-strong hover:text-accent-strong focus-visible:border-focus-ring focus-visible:text-accent-strong focus-visible:outline-hidden"
+    class="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-panel border border-border bg-panel px-4 text-sm text-text-soft transition-colors hover:border-border-strong hover:bg-surface-hover hover:text-text"
     type="button"
     aria-label={t(I18nKey.postSort)}
     aria-expanded="false"
@@ -34,7 +34,7 @@ const options = [
 
   <div
     class:list={[
-      "z-10 w-max min-w-[anchor-size(width,var(--popover-trigger-width))] rounded-panel border border-border bg-panel p-1 supports-not-[top:anchor(bottom)]:min-w-(--popover-trigger-width)",
+      "z-10 w-max min-w-[anchor-size(width,var(--popover-trigger-width))] rounded-panel border border-border bg-surface p-1 supports-not-[top:anchor(bottom)]:min-w-(--popover-trigger-width)",
       anchoredPopoverClass,
       popoverMotionClass,
     ]}
@@ -44,14 +44,14 @@ const options = [
   >
     {options.map(({ value, label }, index) => (
       <button
-        class="group flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-start text-sm whitespace-nowrap text-text-soft transition-colors hover:bg-accent-soft hover:text-accent-strong focus-visible:bg-accent-soft focus-visible:text-accent-strong focus-visible:outline-hidden aria-pressed:text-accent-strong"
+        class="group flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-start text-sm whitespace-nowrap text-text-soft transition-colors hover:bg-surface-hover hover:text-text focus-visible:-outline-offset-2 aria-pressed:bg-surface-selected aria-pressed:text-text"
         type="button"
         aria-pressed={index === 0 ? "true" : "false"}
         data-sort-option={value}
         data-sort-label={label}
       >
         <span
-          class="grid size-4 shrink-0 place-items-center text-accent-strong opacity-0 transition-opacity duration-150 group-aria-pressed:opacity-100"
+          class="grid size-4 shrink-0 place-items-center opacity-0 transition-opacity duration-150 group-aria-pressed:opacity-100"
           aria-hidden="true"
         >
           <Icon class="size-3.5" name="check" size={14} />

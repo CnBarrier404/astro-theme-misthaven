@@ -21,20 +21,20 @@ const maxCount = Math.max(1, ...categories.map((category) => category.count));
     {categories.map((category) => (
       <li>
         <button
-          class="group block w-full cursor-pointer rounded-md px-2 py-2 text-start transition-colors hover:bg-accent-soft/50"
+          class="group block min-h-10 w-full cursor-pointer rounded-md px-2 py-2 text-start transition-colors hover:bg-surface-hover"
           type="button"
           aria-label={t(I18nKey.searchFor, { query: category.name })}
           data-search-query={category.name}
         >
           <span class="flex items-center justify-between gap-3 text-sm">
-            <span class="min-w-0 wrap-anywhere text-text-soft transition-colors group-hover:text-accent-strong">
+            <span class="min-w-0 wrap-anywhere text-text-soft transition-colors group-hover:text-text">
               {category.name}
             </span>
             <span class="flex-none text-xs text-muted">{formatPostCount(category.count)}</span>
           </span>
-          <span class="mt-1 block h-1 overflow-hidden rounded-sm bg-accent-soft" aria-hidden="true">
+          <span class="mt-1 block h-1 overflow-hidden rounded-sm bg-surface-selected" aria-hidden="true">
             <span
-              class="block h-full rounded-sm bg-accent"
+              class="block h-full rounded-sm bg-muted"
               style={`inline-size: ${(category.count / maxCount) * 100}%`}
             />
           </span>

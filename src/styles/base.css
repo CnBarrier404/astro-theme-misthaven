@@ -9,7 +9,7 @@
   }
 
   ::selection {
-    color: var(--color-selection-text);
+    color: var(--color-text);
     background: var(--color-selection-bg);
   }
 

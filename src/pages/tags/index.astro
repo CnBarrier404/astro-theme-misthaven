@@ -30,7 +30,7 @@ const pageDescription = t(I18nKey.tagsPageDescription, { owner: siteConfig.owner
             <section aria-labelledby={`tag-${index}`}>
               <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
                 <h2 class="m-0 min-w-0 text-base font-semibold wrap-anywhere" id={`tag-${index}`}>
-                  <a class="transition-colors hover:text-accent-strong" href={getTagHref(name)}>
+                  <a class="underline-offset-4 hover:underline" href={getTagHref(name)}>
                     {name}
                   </a>
                 </h2>
@@ -41,13 +41,13 @@ const pageDescription = t(I18nKey.tagsPageDescription, { owner: siteConfig.owner
                 {posts.slice(0, previewSize).map((post) => (
                   <li>
                     <a
-                      class="group -mx-2 flex items-baseline gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent-soft/50"
+                      class="group -mx-2 flex items-baseline gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-surface-hover"
                       href={getPostHref(post)}
                     >
                       <time class="flex-none text-muted tabular-nums" datetime={post.data.publishedAt.toISOString()}>
                         {formatPostDate(post.data.publishedAt)}
                       </time>
-                      <span class="min-w-0 truncate text-text-soft transition-colors group-hover:text-accent-strong">
+                      <span class="min-w-0 truncate text-text-soft transition-colors group-hover:text-text">
                         {post.data.title}
                       </span>
                     </a>

@@ -35,12 +35,12 @@ const hasNavigation = neighbors.some(({ post }) => post !== undefined);
             aria-label={t(linkLabel, { title: post.data.title })}
           >
             <Icon
-              class:list={["flex-none text-accent-strong", next ? "tablet:order-last" : "rotate-180"]}
+              class:list={["flex-none text-muted", next ? "tablet:order-last" : "rotate-180"]}
               name="arrow"
               size={16}
             />
             <span class="min-w-0">
-              <span class="block text-xs font-medium text-accent-strong">{t(label)}</span>
+              <span class="block text-xs font-medium text-muted">{t(label)}</span>
               <span class="mt-1 block text-base leading-6 font-semibold text-text wrap-anywhere underline-offset-4 group-hover:underline">
                 {post.data.title}
               </span>

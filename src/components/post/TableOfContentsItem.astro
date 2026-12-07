@@ -3,23 +3,21 @@ interface Props {
   depth: number;
   slug: string;
   text: string;
-  sectionIndex?: number;
 }
 
-const { depth, slug, text, sectionIndex } = Astro.props;
+const { depth, slug, text } = Astro.props;
 ---
 
 <li>
   <a
     class:list={[
-      "relative z-10 flex min-w-0 items-baseline gap-2 rounded-panel py-2 pr-2 text-sm leading-5 text-text-soft transition-colors hover:text-accent-strong",
-      depth === 2 && "pl-2",
-      depth === 3 && "pl-8",
-      depth === 4 && "pl-12",
+      "flex min-h-10 items-center py-2 pe-1 text-sm leading-5 text-text-soft wrap-anywhere underline-offset-4 transition-colors hover:text-accent-strong hover:underline focus-visible:-outline-offset-2 data-active:text-accent-strong",
+      depth === 2 && "ps-4",
+      depth === 3 && "ps-7",
+      depth === 4 && "ps-10",
     ]}
     href={`#${slug}`}
   >
-    {depth === 2 && <span class="w-4 shrink-0 text-xs text-muted tabular-nums">{sectionIndex}</span>}
-    <span class="min-w-0 truncate">{text}</span>
+    {text}
   </a>
 </li>

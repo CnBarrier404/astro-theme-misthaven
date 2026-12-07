@@ -1,6 +1,5 @@
 ---
 import { getElapsedDays } from "@/components/post/outdatedWarning";
-import Icon from "@/components/ui/Icon.astro";
 import { I18nKey, t } from "@/i18n";
 import { formatPostDate } from "@/utils/postDates";
 
@@ -17,7 +16,7 @@ const summaryTemplate = t(I18nKey.postOutdatedSummary, { date: formattedDate, da
 ---
 
 <aside
-  class="mt-6 flex items-start gap-3 rounded-lg bg-warning-soft px-4 py-3 tablet:px-5"
+  class="mt-4 border-s-2 border-warning/50 ps-3"
   data-post-outdated-warning
   data-last-updated-at={lastUpdatedAt.toISOString()}
   data-summary-template={summaryTemplate}
@@ -25,7 +24,6 @@ const summaryTemplate = t(I18nKey.postOutdatedSummary, { date: formattedDate, da
   hidden={elapsedDays < normalizedThresholdDays}
   role="note"
 >
-  <Icon class="mt-1 text-warning" name="history" size={16} />
   <span class="min-w-0 text-sm leading-6">
     <span class="block text-text" data-post-outdated-summary>
       {t(I18nKey.postOutdatedSummary, { date: formattedDate, days: elapsedDays })}

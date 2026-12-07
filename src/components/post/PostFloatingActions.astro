@@ -18,12 +18,12 @@ const { contentId } = Astro.props;
   <div class="mx-auto w-layout-width max-w-page tablet:w-layout-width-tablet wide:w-layout-width-wide">
     <div class={readingGridClass}>
       <div
-        class="pointer-events-auto ml-auto flex flex-col gap-2 wide:col-start-3 wide:ml-0"
+        class="pointer-events-auto justify-self-end wide:col-start-3 wide:justify-self-start"
         role="group"
         aria-label={t(I18nKey.postQuickActions)}
       >
         <button
-          class="grid h-11 w-12 cursor-pointer place-items-center rounded-panel border border-border bg-panel text-accent-strong transition-colors hover:bg-accent hover:text-surface"
+          class="grid size-11 cursor-pointer place-items-center rounded-full border border-border-control bg-page text-accent-strong transition-colors hover:bg-accent-soft"
           type="button"
           aria-label={t(I18nKey.backToTop)}
         >

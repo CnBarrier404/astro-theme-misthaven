@@ -10,9 +10,13 @@ interface Props {
   pageKey: string;
   pageTitle: string;
   viewCountId?: string;
+  variant?: "card" | "plain";
+  class?: string;
 }
 
-const { pageKey, pageTitle, viewCountId } = Astro.props;
+const { pageKey, pageTitle, viewCountId, variant = "card", class: className } = Astro.props;
+const Section = variant === "plain" ? "section" : Card;
+const sectionProps = variant === "card" ? { as: "section" as const } : {};
 ---
 
 {commentConfig.enabled && (
@@ -28,8 +32,12 @@ const { pageKey, pageTitle, viewCountId } = Astro.props;
     data-visitor-count={String(commentConfig.visitorCount)}
     data-view-count-id={viewCountId}
   >
-    <Card as="section" class="mt-5 px-5 py-7 tablet:mt-6 tablet:px-12 tablet:py-9" aria-labelledby="comments-title">
-      <header class="mb-6 border-b border-border pb-4">
+    <Section
+      {...sectionProps}
+      class:list={[variant === "card" && "mt-5 px-5 py-7 tablet:mt-6 tablet:px-12 tablet:py-9", className]}
+      aria-labelledby="comments-title"
+    >
+      <header class:list={["mb-6", variant === "card" && "border-b border-border pb-4"]}>
         <h2 class="m-0 text-xl font-semibold" id="comments-title">
           {t(I18nKey.commentsTitle)}
         </h2>
@@ -39,7 +47,7 @@ const { pageKey, pageTitle, viewCountId } = Astro.props;
         <p class="mt-2 mb-0 text-sm leading-6 text-draft" role="status" data-comment-status hidden></p>
       </header>
       <div data-artalk-container></div>
-    </Card>
+    </Section>
   </artalk-comments>
 )}
 

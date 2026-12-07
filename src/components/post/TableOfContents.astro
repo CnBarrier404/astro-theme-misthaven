@@ -1,6 +1,5 @@
 ---
 import TableOfContentsItem from "@/components/post/TableOfContentsItem.astro";
-import Card from "@/components/ui/Card.astro";
 import Icon from "@/components/ui/Icon.astro";
 import { I18nKey, t } from "@/i18n";
 import type { MarkdownHeading } from "astro";
@@ -11,24 +10,21 @@ interface Props {
 }
 
 const { headings, variant } = Astro.props;
-let sectionIndex = 0;
-const items = headings
-  .filter(({ depth }) => depth >= 2 && depth <= 4)
-  .map((heading) => ({
-    ...heading,
-    sectionIndex: heading.depth === 2 ? ++sectionIndex : undefined,
-  }));
+const items = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+const titleClass = "text-xs font-medium text-muted";
 ---
 
 {items.length > 0 && variant === "sidebar" && (
-  <aside class="sticky top-4 mt-9 hidden w-sidebar shrink-0 wide:block" aria-label={t(I18nKey.tableOfContents)}>
+  <aside class="sticky top-8 mt-20 hidden min-w-0 wide:block">
     <post-table-of-contents class="block">
-      <Card as="nav" class="p-4">
-        <h2 class="m-0 px-1 text-sm font-semibold tablet:text-base">{t(I18nKey.tableOfContents)}</h2>
+      <nav class="max-h-[calc(100dvh-4rem)] overflow-y-auto p-1" aria-labelledby="post-toc-title">
+        <h2 class:list={["m-0", titleClass]} id="post-toc-title">
+          {t(I18nKey.tableOfContents)}
+        </h2>
 
-        <ol class="relative mt-4 flex flex-col gap-1">
+        <ol class="relative mt-3 border-s border-border">
           <li
-            class="pointer-events-none absolute inset-x-0 top-0 rounded-panel bg-accent-soft opacity-0 transition-[top,height,opacity] duration-250 ease-soft"
+            class="pointer-events-none absolute -start-px top-0 w-0.5 bg-accent opacity-0 motion-safe:transition-[top,height,opacity] motion-safe:duration-250 motion-safe:ease-soft"
             data-toc-indicator
             aria-hidden="true"
           />
@@ -36,14 +32,19 @@ const items = headings
             <TableOfContentsItem {...item} />
           ))}
         </ol>
-      </Card>
+      </nav>
     </post-table-of-contents>
   </aside>
 )}
 
 {items.length > 0 && variant === "inline" && (
-  <details class="group border-b border-border [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-250 details-content:ease-soft open:details-content:h-auto wide:hidden">
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-text transition-colors hover:text-accent-strong focus-visible:-outline-offset-2 tablet:px-12 [&::-webkit-details-marker]:hidden">
+  <details class="group mt-4 border-t border-border wide:hidden">
+    <summary
+      class:list={[
+        "flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 py-2 transition-colors hover:text-accent-strong [&::-webkit-details-marker]:hidden",
+        titleClass,
+      ]}
+    >
       {t(I18nKey.tableOfContents)}
       <Icon
         class="text-muted transition-transform duration-250 ease-soft group-open:rotate-90"
@@ -52,7 +53,7 @@ const items = headings
       />
     </summary>
     <nav aria-label={t(I18nKey.tableOfContents)}>
-      <ol class="flex flex-col gap-1 px-3 pb-4 tablet:px-10">
+      <ol class="mt-1 border-s border-border">
         {items.map((item) => (
           <TableOfContentsItem {...item} />
         ))}
@@ -107,7 +108,7 @@ const items = headings
         indicator.classList.remove("opacity-0");
 
         headings.forEach(({ link }, index) => {
-          link.classList.toggle("text-accent-strong", active.has(index));
+          link.toggleAttribute("data-active", active.has(index));
           if (index === first) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
         });

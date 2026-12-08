@@ -1,5 +1,5 @@
 ---
-import { readingSectionDividerClass } from "@/components/post/readingLayout";
+import { articleSectionDividerClass } from "@/components/post/articleLayout";
 import Icon from "@/components/ui/Icon.astro";
 import { I18nKey, t } from "@/i18n";
 import { getPostHref } from "@/utils/paths";
@@ -20,7 +20,7 @@ const hasNavigation = neighbors.some(({ post }) => post !== undefined);
 
 {hasNavigation && (
   <nav
-    class:list={["grid grid-cols-1 gap-3 tablet:grid-cols-2 tablet:gap-8", readingSectionDividerClass]}
+    class:list={["grid grid-cols-1 gap-3 tablet:grid-cols-2 tablet:gap-8", articleSectionDividerClass]}
     aria-label={t(I18nKey.postNavigation)}
   >
     {neighbors.map(

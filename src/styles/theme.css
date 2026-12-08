@@ -61,15 +61,15 @@
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --container-page: 100rem;
-  --container-chrome: 109rem;
-  --container-reading: 65rem;
-  --container-post: 60rem;
-  --container-sidebar: 18rem;
+  --container-site-header: 1700px;
+  --container-content-wide: calc(var(--container-site-header) - 2 * var(--spacing-site-gutter-wide));
+  --container-content-narrow: 65rem;
+  /* Reserve the original 8rem outer inset, 36rem of side columns, and 4rem of gaps. */
+  --container-article-column: min(var(--container-content-narrow), 100vi - 48rem);
 
-  --spacing-layout-width: calc(100% - 2rem);
-  --spacing-layout-width-tablet: calc(100% - 3rem);
-  --spacing-layout-width-wide: calc(100% - 8rem);
+  --spacing-site-gutter: 1rem;
+  --spacing-site-gutter-wide: 4.5rem;
+  --spacing-page-content: calc(100% - 2 * var(--spacing-site-gutter));
 
   --background-image-hero-mobile: linear-gradient(
     to bottom,
@@ -100,6 +100,11 @@
 
     @variant tablet {
       --panel-radius: 1rem;
+      --spacing-site-gutter: 1.5rem;
+    }
+
+    @variant wide {
+      --spacing-site-gutter: var(--spacing-site-gutter-wide);
     }
   }
 

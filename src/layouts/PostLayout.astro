@@ -6,7 +6,7 @@ import PostImagePreview from "@/components/post/PostImagePreview.astro";
 import PostMeta from "@/components/post/PostMeta.astro";
 import PostOutdatedWarning from "@/components/post/PostOutdatedWarning.astro";
 import TableOfContents from "@/components/post/TableOfContents.astro";
-import { readingGridClass, readingSectionDividerClass } from "@/components/post/readingLayout";
+import { articleGridClass, articleSectionDividerClass } from "@/components/post/articleLayout";
 import DraftBadge from "@/components/ui/DraftBadge.astro";
 import IconText from "@/components/ui/IconText.astro";
 import ReadingBody from "@/components/prose/ReadingBody.astro";
@@ -46,10 +46,11 @@ const readingContentId = "post-reading-content";
   description={description}
   ogImage={getPostOgImage(post)}
   article={{ headline: title, publishedAt, updatedAt, section: category, tags }}
+  contentWidth="wide"
 >
   <PostFloatingActions contentId={readingContentId} />
 
-  <div class={readingGridClass}>
+  <div class={articleGridClass}>
     <div class="min-w-0 px-5 pt-3 tablet:px-12 tablet:pt-6 wide:col-start-2">
       <TextLink class="min-h-10" href="/posts">
         {t(I18nKey.backToPosts)}
@@ -106,7 +107,7 @@ const readingContentId = "post-reading-content";
         pageTitle={title}
         viewCountId={viewCountId}
         variant="plain"
-        class={readingSectionDividerClass}
+        class={articleSectionDividerClass}
       />
     </div>
 

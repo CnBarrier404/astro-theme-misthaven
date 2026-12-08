@@ -1,5 +1,5 @@
 ---
-import { readingGridClass } from "@/components/post/readingLayout";
+import { articleGridClass } from "@/components/post/articleLayout";
 import Icon from "@/components/ui/Icon.astro";
 import { I18nKey, t } from "@/i18n";
 
@@ -15,8 +15,8 @@ const { contentId } = Astro.props;
   data-content-id={contentId}
   inert
 >
-  <div class="mx-auto w-layout-width max-w-page tablet:w-layout-width-tablet wide:w-layout-width-wide">
-    <div class={readingGridClass}>
+  <div class="mx-auto w-page-content max-w-content-wide">
+    <div class={articleGridClass}>
       <div
         class="pointer-events-auto justify-self-end wide:col-start-3 wide:justify-self-start"
         role="group"

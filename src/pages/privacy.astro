@@ -17,17 +17,15 @@ const updatedAt = page.data.updatedAt;
 ---
 
 <BaseLayout title={`${title} · ${siteConfig.title}`} description={description}>
-  <div class="mx-auto w-full max-w-reading">
-    <Card as="article" class="w-full overflow-hidden">
-      <header class="border-b border-border px-5 py-8 tablet:px-12 tablet:py-10">
-        <h1 class="m-0 text-page-title font-semibold">{title}</h1>
-        {updatedAt && (
-          <p class="mt-3 mb-0 text-sm text-muted">{t(I18nKey.pageLastUpdated, { date: formatPostDate(updatedAt) })}</p>
-        )}
-      </header>
-      <ReadingBody>
-        <Content />
-      </ReadingBody>
-    </Card>
-  </div>
+  <Card as="article" class="w-full overflow-hidden">
+    <header class="border-b border-border px-5 py-8 tablet:px-12 tablet:py-10">
+      <h1 class="m-0 text-page-title font-semibold">{title}</h1>
+      {updatedAt && (
+        <p class="mt-3 mb-0 text-sm text-muted">{t(I18nKey.pageLastUpdated, { date: formatPostDate(updatedAt) })}</p>
+      )}
+    </header>
+    <ReadingBody>
+      <Content />
+    </ReadingBody>
+  </Card>
 </BaseLayout>

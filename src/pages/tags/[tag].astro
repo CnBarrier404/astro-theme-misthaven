@@ -25,14 +25,12 @@ const pageDescription = t(I18nKey.tagPageDescription, { owner: siteConfig.owner,
 ---
 
 <BaseLayout title={`${tag} · ${t(I18nKey.navigationTags)} · ${siteConfig.title}`} description={pageDescription}>
-  <div class="mx-auto w-full max-w-post">
-    <PageHeader title={tag} intro={t(I18nKey.tagPageIntro)}>
-      <div class="flex flex-none items-center gap-4">
-        <p class="m-0 text-sm text-muted">{t(I18nKey.postsCount, { count: posts.length })}</p>
-        <TextLink href="/tags">{t(I18nKey.viewAllTags)}</TextLink>
-      </div>
-    </PageHeader>
+  <PageHeader title={tag} intro={t(I18nKey.tagPageIntro)}>
+    <div class="flex flex-none items-center gap-4">
+      <p class="m-0 text-sm text-muted">{t(I18nKey.postsCount, { count: posts.length })}</p>
+      <TextLink href="/tags">{t(I18nKey.viewAllTags)}</TextLink>
+    </div>
+  </PageHeader>
 
-    <PostList class="mt-4 tablet:mt-5" posts={posts} ariaLabel={t(I18nKey.postsList)} />
-  </div>
+  <PostList class="mt-4 tablet:mt-5" posts={posts} ariaLabel={t(I18nKey.postsList)} />
 </BaseLayout>

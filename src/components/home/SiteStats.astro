@@ -1,5 +1,4 @@
 ---
-import Card from "@/components/ui/Card.astro";
 import IconText from "@/components/ui/IconText.astro";
 import type { SiteStat } from "@/types/home";
 
@@ -11,7 +10,7 @@ interface Props {
 const { stats, title } = Astro.props;
 ---
 
-<Card as="section" class="px-6 py-5 tablet:p-8" aria-labelledby="stats-title">
+<section class="px-6 py-5 tablet:p-8" aria-labelledby="stats-title">
   <h2 class="m-0 text-sm font-semibold tablet:text-base" id="stats-title">
     {title}
   </h2>
@@ -25,4 +24,4 @@ const { stats, title } = Astro.props;
       </div>
     ))}
   </dl>
-</Card>
+</section>

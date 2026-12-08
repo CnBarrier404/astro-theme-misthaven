@@ -1,6 +1,5 @@
 ---
 import PostList from "@/components/post/PostList.astro";
-import Card from "@/components/ui/Card.astro";
 import CategoryBreakdown from "@/components/home/CategoryBreakdown.astro";
 import Hero from "@/components/home/Hero.astro";
 import PopularTags from "@/components/home/PopularTags.astro";
@@ -70,13 +69,13 @@ const heroImageDark = resolveSiteAsset(siteConfig.heroImageDark);
         </div>
       </section>
     ) : (
-      <Card as="section" class="self-start px-6 py-10 text-center text-muted wide:col-start-1 wide:row-start-1">
+      <section class="self-start px-6 py-10 text-center text-muted wide:col-start-1 wide:row-start-1">
         <p class="m-0">{t(I18nKey.noPublishedPosts)}</p>
-      </Card>
+      </section>
     )}
     <aside
       class:list={[
-        "grid grid-cols-1 content-start gap-4 tablet:gap-6 tablet:max-wide:grid-cols-2 wide:col-start-2",
+        "grid grid-cols-1 content-start gap-4 tablet:gap-6 tablet:max-wide:grid-cols-2 wide:col-start-2 [&>section+section]:border-t [&>section+section]:border-border tablet:max-wide:[&>section:nth-child(2)]:border-s tablet:max-wide:[&>section:nth-child(2)]:border-t-0",
         posts.length > 0 ? "wide:row-start-2" : "wide:row-start-1",
       ]}
       aria-label={t(I18nKey.siteInformation)}

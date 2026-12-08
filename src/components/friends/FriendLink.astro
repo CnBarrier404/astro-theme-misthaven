@@ -10,12 +10,7 @@ const initial = Array.from(name.trim())[0] ?? "";
 const host = URL.parse(url)?.host.replace(/^www\./, "") ?? url;
 ---
 
-<a
-  class="group flex h-full flex-col gap-4 rounded-panel border border-border bg-panel p-5 transition-colors hover:border-border-strong hover:bg-surface-hover"
-  href={url}
-  target="_blank"
-  rel="noreferrer"
->
+<a class="group flex h-full flex-col gap-4 py-4" href={url} target="_blank" rel="noreferrer">
   <span class="flex items-center gap-4">
     {avatar ? (
       <img

@@ -1,6 +1,5 @@
 ---
 import PostCard from "@/components/post/PostCard.astro";
-import Card from "@/components/ui/Card.astro";
 import { commentConfig, isCommentViewCountEnabled } from "@/config/commentConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { getPostHref } from "@/utils/paths";
@@ -24,10 +23,10 @@ const { posts, ariaLabel, class: className, id, limit = posts.length } = Astro.p
   data-view-site={isCommentViewCountEnabled ? siteConfig.title : undefined}
   id={id}
 >
-  <Card
-    as="ol"
+  <ol
+    role="list"
     class:list={[
-      "m-0 list-none divide-y divide-border overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(26%,20rem)] tablet:gap-x-5 wide:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(32%,24rem)]",
+      "m-0 list-none overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(26%,20rem)] tablet:gap-x-5 wide:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(32%,24rem)] [&>li+li:not([hidden])]:border-t [&>li]:border-border",
       className,
     ]}
     aria-label={ariaLabel}
@@ -41,7 +40,7 @@ const { posts, ariaLabel, class: className, id, limit = posts.length } = Astro.p
         <PostCard post={post} />
       </li>
     ))}
-  </Card>
+  </ol>
 </post-list>
 
 <script>

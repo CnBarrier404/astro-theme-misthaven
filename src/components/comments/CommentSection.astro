@@ -1,5 +1,4 @@
 ---
-import Card from "@/components/ui/Card.astro";
 import { commentConfig } from "@/config/commentConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { I18nKey, t } from "@/i18n";
@@ -10,13 +9,10 @@ interface Props {
   pageKey: string;
   pageTitle: string;
   viewCountId?: string;
-  variant?: "card" | "plain";
   class?: string;
 }
 
-const { pageKey, pageTitle, viewCountId, variant = "card", class: className } = Astro.props;
-const Section = variant === "plain" ? "section" : Card;
-const sectionProps = variant === "card" ? { as: "section" as const } : {};
+const { pageKey, pageTitle, viewCountId, class: className } = Astro.props;
 ---
 
 {commentConfig.enabled && (
@@ -32,12 +28,8 @@ const sectionProps = variant === "card" ? { as: "section" as const } : {};
     data-visitor-count={String(commentConfig.visitorCount)}
     data-view-count-id={viewCountId}
   >
-    <Section
-      {...sectionProps}
-      class:list={[variant === "card" && "mt-5 px-5 py-7 tablet:mt-6 tablet:px-12 tablet:py-9", className]}
-      aria-labelledby="comments-title"
-    >
-      <header class:list={["mb-6", variant === "card" && "border-b border-border pb-4"]}>
+    <section class={className} aria-labelledby="comments-title">
+      <header class="mb-6">
         <h2 class="m-0 text-xl font-semibold" id="comments-title">
           {t(I18nKey.commentsTitle)}
         </h2>
@@ -47,7 +39,7 @@ const sectionProps = variant === "card" ? { as: "section" as const } : {};
         <p class="mt-2 mb-0 text-sm leading-6 text-draft" role="status" data-comment-status hidden></p>
       </header>
       <div data-artalk-container></div>
-    </Section>
+    </section>
   </artalk-comments>
 )}
 

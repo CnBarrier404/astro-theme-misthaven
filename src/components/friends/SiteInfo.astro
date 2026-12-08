@@ -1,5 +1,5 @@
 ---
-import FriendCard from "@/components/friends/FriendCard.astro";
+import FriendLink from "@/components/friends/FriendLink.astro";
 import { getSiteInfoFields, siteFriendLink } from "@/components/friends/siteInfo";
 import Icon from "@/components/ui/Icon.astro";
 import { I18nKey, t } from "@/i18n";
@@ -11,11 +11,11 @@ const fields = getSiteInfoFields();
   <h3 class="m-0 text-sm font-semibold text-muted" id="friends-site-info">
     {t(I18nKey.friendsSiteInfo)}
   </h3>
-  <FriendCard {...siteFriendLink} />
+  <FriendLink {...siteFriendLink} />
 
-  <dl class="m-0 grid rounded-panel border border-border bg-surface">
+  <dl class="m-0 grid border-t border-border">
     {fields.map(({ label, value }) => (
-      <div class="flex items-center gap-3 border-b border-border py-2 ps-4 pe-2 last:border-b-0">
+      <div class="flex items-center gap-3 border-b border-border py-2 last:border-b-0">
         <div class="grid min-w-0 flex-1 gap-1">
           <dt class="text-xs text-muted">{label}</dt>
           <dd class="m-0 truncate text-sm text-text-soft" title={value}>

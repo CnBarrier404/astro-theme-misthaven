@@ -1,9 +1,8 @@
 ---
 import CommentSection from "@/components/comments/CommentSection.astro";
-import FriendCard from "@/components/friends/FriendCard.astro";
+import FriendLink from "@/components/friends/FriendLink.astro";
 import SiteInfo from "@/components/friends/SiteInfo.astro";
 import ReadingBody from "@/components/prose/ReadingBody.astro";
-import Card from "@/components/ui/Card.astro";
 import EmptyState from "@/components/ui/EmptyState.astro";
 import Icon from "@/components/ui/Icon.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
@@ -28,12 +27,13 @@ const links = friendsConfig.links;
 
   {links.length > 0 ? (
     <ul
-      class="mt-4 mb-0 grid list-none gap-4 p-0 tablet:mt-5 tablet:grid-cols-2 tablet:gap-5 wide:grid-cols-3"
+      class="mt-4 mb-0 grid list-none grid-cols-1 gap-x-8 p-0 tablet:mt-5 tablet:grid-cols-2 wide:grid-cols-3"
+      role="list"
       aria-label={t(I18nKey.friendsList)}
     >
       {links.map((link) => (
-        <li class="min-w-0">
-          <FriendCard {...link} />
+        <li class="min-w-0 border-t border-border">
+          <FriendLink {...link} />
         </li>
       ))}
     </ul>
@@ -41,9 +41,8 @@ const links = friendsConfig.links;
     <EmptyState icon="link">{t(I18nKey.friendsEmpty)}</EmptyState>
   )}
 
-  <Card
-    as="section"
-    class="mt-8 grid gap-8 px-5 py-8 tablet:mt-10 tablet:px-9 tablet:py-9 wide:grid-cols-2 wide:gap-10"
+  <section
+    class="mt-8 grid grid-cols-1 gap-8 border-t border-border pt-8 tablet:mt-10 wide:grid-cols-2 wide:gap-10"
     aria-labelledby="friends-apply"
   >
     <div class="min-w-0">
@@ -53,12 +52,12 @@ const links = friendsConfig.links;
         </span>
         {t(I18nKey.friendsApply)}
       </h2>
-      <ReadingBody class="mt-4">
+      <ReadingBody class="mt-4 max-w-prose">
         <slot />
       </ReadingBody>
     </div>
     <SiteInfo />
-  </Card>
+  </section>
 
-  <CommentSection pageKey="/friends" pageTitle={title} />
+  <CommentSection class="mt-8 border-t border-border pt-8 tablet:mt-10" pageKey="/friends" pageTitle={title} />
 </BaseLayout>

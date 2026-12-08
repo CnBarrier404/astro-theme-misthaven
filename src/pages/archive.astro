@@ -1,5 +1,4 @@
 ---
-import Card from "@/components/ui/Card.astro";
 import DraftBadge from "@/components/ui/DraftBadge.astro";
 import EmptyState from "@/components/ui/EmptyState.astro";
 import IconText from "@/components/ui/IconText.astro";
@@ -24,9 +23,9 @@ const pageDescription = t(I18nKey.archivePageDescription, { owner: siteConfig.ow
   </PageHeader>
 
   {years.length > 0 ? (
-    <div class="mt-4 grid gap-4 tablet:mt-5 tablet:gap-5" aria-label={t(I18nKey.archiveTimeline)} role="region">
+    <div class="mt-4 grid gap-6 tablet:mt-5 tablet:gap-8" aria-label={t(I18nKey.archiveTimeline)} role="region">
       {years.map(({ year, posts: yearPosts }) => (
-        <Card as="section" class="px-5 py-6 tablet:px-9 tablet:py-8" aria-labelledby={`archive-year-${year}`}>
+        <section class="border-t border-border pt-5 tablet:pt-6" aria-labelledby={`archive-year-${year}`}>
           <div class="flex items-baseline justify-between gap-3">
             <h2 class="m-0 text-2xl font-semibold tabular-nums" id={`archive-year-${year}`}>
               {year}
@@ -65,7 +64,7 @@ const pageDescription = t(I18nKey.archivePageDescription, { owner: siteConfig.ow
               );
             })}
           </ol>
-        </Card>
+        </section>
       ))}
     </div>
   ) : (

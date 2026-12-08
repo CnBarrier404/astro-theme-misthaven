@@ -1,5 +1,4 @@
 ---
-import Card from "@/components/ui/Card.astro";
 import ReadingBody from "@/components/prose/ReadingBody.astro";
 import { siteConfig } from "@/config/siteConfig";
 import { I18nKey, t } from "@/i18n";
@@ -17,7 +16,7 @@ const updatedAt = page.data.updatedAt;
 ---
 
 <BaseLayout title={`${title} · ${siteConfig.title}`} description={description}>
-  <Card as="article" class="w-full overflow-hidden">
+  <article>
     <header class="border-b border-border px-5 py-8 tablet:px-12 tablet:py-10">
       <h1 class="m-0 text-page-title font-semibold">{title}</h1>
       {updatedAt && (
@@ -27,5 +26,5 @@ const updatedAt = page.data.updatedAt;
     <ReadingBody>
       <Content />
     </ReadingBody>
-  </Card>
+  </article>
 </BaseLayout>

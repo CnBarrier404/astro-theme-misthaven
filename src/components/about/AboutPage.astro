@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import ContactLink from "@/components/about/ContactLink.astro";
-import Card from "@/components/ui/Card.astro";
 import ReadingBody from "@/components/prose/ReadingBody.astro";
 import ThemedImage from "@/components/ui/ThemedImage.astro";
 import { aboutConfig } from "@/config/aboutConfig";
@@ -21,48 +20,46 @@ const bannerDark = resolveSiteAsset(siteConfig.heroImageDark);
 ---
 
 <BaseLayout title={`${title} · ${siteConfig.title}`} description={description}>
-  <div class="grid gap-4 tablet:gap-6">
-    <Card as="header" class="overflow-hidden">
-      <div class="relative h-32 bg-hero tablet:h-48">
-        <ThemedImage
-          class="absolute inset-0 size-full object-cover object-[center_60%]"
-          light={bannerLight}
-          dark={bannerDark}
-          priority
-        />
-      </div>
+  <header class="overflow-hidden">
+    <div class="relative h-32 bg-hero tablet:h-48">
+      <ThemedImage
+        class="absolute inset-0 size-full object-cover object-[center_60%]"
+        light={bannerLight}
+        dark={bannerDark}
+        priority
+      />
+    </div>
 
-      <div class="px-5 pb-8 tablet:px-12 tablet:pb-10">
-        <Image
-          class="relative -mt-12 size-24 rounded-full border-4 border-surface bg-surface object-cover shadow-sm shadow-shadow tablet:-mt-14 tablet:size-28"
-          src={siteConfig.gravatarUrl}
-          width={224}
-          height={224}
-          alt=""
-          priority
-        />
-        <div class="mt-4 flex flex-col gap-5 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
-          <div class="min-w-0">
-            <h1 class="m-0 text-page-title font-semibold">{siteConfig.owner}</h1>
-            <p class="mt-2 mb-0 max-w-xl text-sm leading-7 text-text-soft tablet:text-base">{aboutConfig.tagline}</p>
-          </div>
-          {aboutConfig.links.length > 0 && (
-            <ul class="m-0 flex flex-none list-none flex-wrap gap-3 p-0" aria-label={t(I18nKey.aboutContactLinks)}>
-              {aboutConfig.links.map((link) => (
-                <li>
-                  <ContactLink {...link} />
-                </li>
-              ))}
-            </ul>
-          )}
+    <div class="px-5 pb-8 tablet:px-12 tablet:pb-10">
+      <Image
+        class="relative -mt-12 size-24 rounded-full border-4 border-surface bg-surface object-cover shadow-sm shadow-shadow tablet:-mt-14 tablet:size-28"
+        src={siteConfig.gravatarUrl}
+        width={224}
+        height={224}
+        alt=""
+        priority
+      />
+      <div class="mt-4 flex flex-col gap-5 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
+        <div class="min-w-0">
+          <h1 class="m-0 text-page-title font-semibold">{siteConfig.owner}</h1>
+          <p class="mt-2 mb-0 max-w-xl text-sm leading-7 text-text-soft tablet:text-base">{aboutConfig.tagline}</p>
         </div>
+        {aboutConfig.links.length > 0 && (
+          <ul class="m-0 flex flex-none list-none flex-wrap gap-3 p-0" aria-label={t(I18nKey.aboutContactLinks)}>
+            {aboutConfig.links.map((link) => (
+              <li>
+                <ContactLink {...link} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </Card>
+    </div>
+  </header>
 
-    <Card as="article">
-      <ReadingBody>
-        <slot />
-      </ReadingBody>
-    </Card>
-  </div>
+  <article class="border-t border-border">
+    <ReadingBody>
+      <slot />
+    </ReadingBody>
+  </article>
 </BaseLayout>

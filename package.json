@@ -22,11 +22,11 @@
     "@expressive-code/plugin-line-numbers": "^0.44.4",
     "@resvg/resvg-js": "^2.6.2",
     "artalk": "^2.11.0",
-    "astro": "^7.5.3",
+    "astro": "^7.5.6",
     "astro-expressive-code": "^0.44.4",
     "ec-lang-logo": "^1.1.0",
     "expressive-code-collapsible": "^1.1.0",
-    "satori": "^0.67.1"
+    "satori": "^0.67.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

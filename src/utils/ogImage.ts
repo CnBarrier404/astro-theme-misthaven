@@ -8,7 +8,6 @@ import { createElement, type CSSProperties } from "satori/jsx";
 
 import { fontConfig } from "@/config/fontConfig";
 import { siteConfig } from "@/config/siteConfig";
-import type { FontDefinition } from "@/types/fontConfig";
 import { getPostCoverPath, getSiteAssetPath } from "@/utils/assetPaths";
 import { ogImageSize } from "@/utils/ogMetadata";
 import { formatPostDate } from "@/utils/postDates";
@@ -17,7 +16,9 @@ import type { PostEntry } from "@/utils/posts";
 const { width: CARD_WIDTH, height: CARD_HEIGHT } = ogImageSize;
 
 const PROJECT_ROOT = process.cwd();
-const PUBLIC_DIRECTORY = join(PROJECT_ROOT, "public");
+const FONT_DIRECTORY = join(PROJECT_ROOT, "src", "fonts");
+
+const { ogFont } = fontConfig;
 
 const CARD_COLORS = {
   page: "#fdfdfc",
@@ -38,45 +39,23 @@ type OgFont = {
 let fontCache: Promise<OgFont[]> | undefined;
 
 function loadFonts(): Promise<OgFont[]> {
+  if (!ogFont.family || !ogFont.regular || !ogFont.bold) {
+    throw new Error("Configure fontConfig.ogFont before enabling OpenGraph image generation.");
+  }
   if (!fontCache) {
     fontCache = (async () => {
-      let lastError: unknown;
-      const fonts = fontConfig.font as readonly FontDefinition[];
+      const [regular, bold] = await Promise.all([
+        readFile(join(FONT_DIRECTORY, ogFont.regular)),
+        readFile(join(FONT_DIRECTORY, ogFont.bold)),
+      ]);
 
-      for (const font of fonts) {
-        if (!font.src?.trim()) continue;
-
-        try {
-          const fontData = await loadFontData(font.src);
-
-          return [
-            { name: font.family, data: fontData, weight: 400, style: "normal" },
-            { name: font.family, data: fontData, weight: 700, style: "normal" },
-          ];
-        } catch (error) {
-          lastError = error;
-        }
-      }
-
-      const detail = lastError instanceof Error ? ` Last error: ${lastError.message}` : "";
-      throw new Error(`OpenGraph image generation requires a readable font source in fontConfig.font.${detail}`);
+      return [
+        { name: ogFont.family, data: toArrayBuffer(regular), weight: 400, style: "normal" },
+        { name: ogFont.family, data: toArrayBuffer(bold), weight: 700, style: "normal" },
+      ];
     })();
   }
   return fontCache;
-}
-
-async function loadFontData(src: string): Promise<ArrayBuffer> {
-  if (/^https?:\/\//.test(src)) {
-    const response = await fetch(src);
-    if (!response.ok) {
-      throw new Error(`Failed to load OpenGraph font from ${src}: ${response.status} ${response.statusText}`);
-    }
-    return response.arrayBuffer();
-  }
-
-  const normalized = src.replaceAll("\\", "/").replace(/^\/+/, "");
-  const filePath = join(PUBLIC_DIRECTORY, ...normalized.split("/").filter(Boolean));
-  return toArrayBuffer(await readFile(filePath));
 }
 
 function toArrayBuffer(buffer: Buffer): ArrayBuffer {
@@ -157,7 +136,7 @@ function element(type: string, props: { style?: CSSProperties }, ...children: un
   return createElement(type, props as never, ...(children as never[]));
 }
 
-function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string, fontFamily: string) {
+function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string) {
   const { title, description, category, tags, publishedAt } = post.data;
   const truncatedTitle = truncateText(title, 44);
   const truncatedDescription = truncateText(description, 72);
@@ -179,7 +158,7 @@ function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string
         backgroundImage: `url("${backgroundUri}")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
-        fontFamily,
+        fontFamily: ogFont.family,
       },
     },
     element("div", {
@@ -286,8 +265,7 @@ function renderCard(post: PostEntry, backgroundUri: string, siteHostname: string
 export async function renderOgCard(post: PostEntry): Promise<Buffer> {
   const [backgroundUri, fonts] = await Promise.all([toDataUri(resolvePostBackground(post)), loadFonts()]);
   const siteHostname = new URL(siteConfig.siteUrl).hostname;
-  const fontFamily = fonts[0]?.name ?? "system-ui";
-  const svg = await satori(renderCard(post, backgroundUri, siteHostname, fontFamily), {
+  const svg = await satori(renderCard(post, backgroundUri, siteHostname), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     fonts: fonts as never,

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { viewCountPlaceholder } from "@/components/comments/viewCounts";
+import PostViewCount from "@/components/post/PostViewCount.astro";
 import DraftBadge from "@/components/ui/DraftBadge.astro";
 import IconText from "@/components/ui/IconText.astro";
 import TagList from "@/components/ui/TagList.astro";
@@ -44,7 +44,7 @@ const cover = await resolvePostCover(post);
     </h2>
 
     <div
-      class="flex flex-wrap items-center gap-x-feed-column gap-y-1 text-sm text-muted tablet:col-span-full tablet:grid tablet:grid-cols-subgrid"
+      class="flex flex-wrap items-center gap-x-group gap-y-1 text-sm text-muted tablet:col-span-full tablet:grid tablet:grid-cols-subgrid tablet:gap-x-feed-column"
       aria-label={t(I18nKey.postInformation)}
     >
       <IconText icon="calendar">
@@ -55,16 +55,7 @@ const cover = await resolvePostCover(post);
       <IconText icon="folder" class="min-w-0">
         <span class="wrap-anywhere">{category}</span>
       </IconText>
-      {isCommentViewCountEnabled && (
-        <IconText icon="chart">
-          <span>
-            {t(I18nKey.postViews)}{" "}
-            <span class="tabular-nums" aria-live="polite" data-post-card-view-value>
-              {viewCountPlaceholder}
-            </span>
-          </span>
-        </IconText>
-      )}
+      {isCommentViewCountEnabled && <PostViewCount />}
       {draft && <DraftBadge class="justify-self-start">{t(I18nKey.postDraft)}</DraftBadge>}
     </div>
 

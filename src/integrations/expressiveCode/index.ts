@@ -40,6 +40,8 @@ export function expressiveCode() {
   }
 
   return astroExpressiveCode({
+    // ClientRouter swaps the body before an external stylesheet inside the first code block has loaded.
+    emitExternalStylesheet: false,
     themes: [darkTheme, lightTheme],
     themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
     styleOverrides,

@@ -80,7 +80,8 @@ const readingContentId = "post-reading-content";
           <Image
             src={cover}
             alt=""
-            class="mx-auto mt-section block h-auto max-h-72 w-auto max-w-full rounded-md tablet:max-h-112"
+            style={{ "--cover-ratio": cover.width / cover.height }}
+            class="mx-auto mt-section block h-auto max-w-[min(100%,var(--cover-height)*var(--cover-ratio))] rounded-md [--cover-height:--spacing(72)] tablet:[--cover-height:--spacing(112)]"
             layout="constrained"
             priority
           />

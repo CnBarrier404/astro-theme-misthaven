@@ -1,0 +1,25 @@
+---
+import { viewCountPlaceholder } from "@/components/comments/viewCounts";
+import IconText from "@/components/ui/IconText.astro";
+import { I18nKey, t } from "@/i18n";
+
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<IconText icon="chart">
+  <span>
+    {t(I18nKey.postViews)}{" "}
+    <span
+      class:list={["inline-block min-w-[4ch] tabular-nums", id && "artalk-pv-count"]}
+      id={id}
+      data-post-card-view-value={id ? undefined : true}
+      aria-live="polite"
+    >
+      {viewCountPlaceholder}
+    </span>
+  </span>
+</IconText>

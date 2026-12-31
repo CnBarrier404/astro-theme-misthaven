@@ -4,10 +4,25 @@ import { getFontFaceCss, getFontFamily, getFontPreconnects } from "@/utils/fonts
 
 const fonts = [...fontConfig.font, ...fontConfig.codeFont];
 const fontPreconnects = getFontPreconnects(fonts);
-const fontCss = `:root{--font-family:${getFontFamily(fontConfig.font)};--code-font-family:${getFontFamily(fontConfig.codeFont)}}\n${getFontFaceCss(fonts)}`;
+const fontCss = `:root{--font-family:${getFontFamily(fontConfig.font)};--code-font-family:${getFontFamily(fontConfig.codeFont)}}\n${getFontFaceCss(fonts, fontConfig.display)}`;
 ---
 
+{fontConfig.preconnect?.map(({ href, crossOrigin }) => (
+  <link rel="preconnect" href={href} crossorigin={crossOrigin ? "anonymous" : undefined} />
+))}
 {fontPreconnects.map((href) => (
   <link rel="preconnect" href={href} crossorigin="anonymous" />
 ))}
 <style is:inline set:html={fontCss}></style>
+{fontConfig.stylesheetUrl && <link rel="preload" as="style" href={fontConfig.stylesheetUrl} data-font-stylesheet />}
+{fontConfig.stylesheetUrl && (
+  <noscript>
+    <link rel="stylesheet" href={fontConfig.stylesheetUrl} />
+  </noscript>
+)}
+<script is:inline>
+  const fontStylesheetLink = document.querySelector("link[data-font-stylesheet]");
+  fontStylesheetLink?.addEventListener("load", () => {
+    fontStylesheetLink.rel = "stylesheet";
+  });
+</script>

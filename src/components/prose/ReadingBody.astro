@@ -10,7 +10,10 @@ interface Props {
 const { class: className = "px-reading-inset py-panel-block" } = Astro.props;
 ---
 
-<div class:list={["prose-content", className]}>
+<div
+  class:list={["prose-content", className]}
+  style={{ "--code-preview-lines": expressiveCodeConfig.pluginCollapsible.previewLines }}
+>
   <slot />
 </div>
 <Spoiler />

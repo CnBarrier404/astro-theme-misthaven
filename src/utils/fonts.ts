@@ -1,4 +1,4 @@
-import type { FontDefinition } from "@/types/fontConfig";
+import type { FontConfig, FontDefinition } from "@/types/fontConfig";
 
 type FontSource = FontDefinition & { readonly src: string };
 
@@ -10,16 +10,31 @@ function cssFamilyName(family: string) {
   return family.includes(" ") ? JSON.stringify(family) : family;
 }
 
-export function getFontFamily(fonts: readonly FontDefinition[]) {
-  return fonts.map(({ family }) => cssFamilyName(family)).join(", ");
+// Keep a local face distinct from a same-name web font supplied by an external stylesheet.
+function faceFamily({ family, local, src }: FontDefinition) {
+  return local && !src ? `${family} Local` : family;
 }
 
-export function getFontFaceCss(fonts: readonly FontDefinition[]) {
-  return getFontSources(fonts)
-    .map(
-      ({ family, src }) =>
-        `@font-face{font-family:${JSON.stringify(family)};src:url(${JSON.stringify(src)});font-weight:100 900;font-style:normal;font-display:swap}`,
-    )
+export function getFontFamily(fonts: readonly FontDefinition[]) {
+  return fonts
+    .flatMap((font) => {
+      const face = faceFamily(font);
+      return face === font.family ? [face] : [face, font.family];
+    })
+    .map(cssFamilyName)
+    .join(", ");
+}
+
+export function getFontFaceCss(fonts: readonly FontDefinition[], display: FontConfig["display"]) {
+  return [...new Set(fonts)]
+    .filter(({ local, src }) => local?.trim() || src?.trim())
+    .map((font) => {
+      const { local, src } = font;
+      const sources = [local && `local(${JSON.stringify(local)})`, src && `url(${JSON.stringify(src)})`].filter(
+        Boolean,
+      );
+      return `@font-face{font-family:${JSON.stringify(faceFamily(font))};src:${sources.join(",")};font-weight:100 900;font-style:normal;font-display:${display}}`;
+    })
     .join("\n");
 }
 

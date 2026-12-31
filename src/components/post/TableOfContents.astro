@@ -24,7 +24,7 @@ const titleClass = "text-xs font-medium text-muted";
 
         <ol class="relative mt-item border-s border-border">
           <li
-            class="pointer-events-none absolute -start-px top-0 w-0.5 bg-link opacity-0 motion-safe:transition-[top,height,opacity] motion-safe:duration-250 motion-safe:ease-soft"
+            class="pointer-events-none absolute -start-px top-0 w-0.5 bg-link opacity-0 motion-safe:transition-[translate,height,opacity] motion-safe:duration-250 motion-safe:ease-soft"
             data-toc-indicator
             aria-hidden="true"
           />
@@ -103,7 +103,7 @@ const titleClass = "text-xs font-medium text-muted";
         const listTop = list.getBoundingClientRect().top;
         const top = headings[first].link.getBoundingClientRect().top;
         const bottom = headings[last].link.getBoundingClientRect().bottom;
-        indicator.style.top = `${top - listTop}px`;
+        indicator.style.translate = `0 ${top - listTop}px`;
         indicator.style.height = `${bottom - top}px`;
         indicator.classList.remove("opacity-0");
 

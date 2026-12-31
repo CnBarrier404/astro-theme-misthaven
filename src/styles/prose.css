@@ -280,6 +280,11 @@
  * so these overrides must stay outside cascade layers to take effect.
  */
 .prose-content .expressive-code {
+  & .ec-collapse__content {
+    --ec-collapse-preview-height: calc(var(--code-preview-lines) * var(--ec-codeFontSize) * var(--ec-codeLineHt));
+    max-block-size: max-content;
+  }
+
   /* Keep one collapse control when a code frame includes a title. */
   & .ec-collapse__header-toggle {
     display: none;

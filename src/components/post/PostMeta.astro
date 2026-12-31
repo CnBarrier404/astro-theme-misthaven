@@ -1,5 +1,5 @@
 ---
-import { viewCountPlaceholder } from "@/components/comments/viewCounts";
+import PostViewCount from "@/components/post/PostViewCount.astro";
 import IconText from "@/components/ui/IconText.astro";
 import { postConfig } from "@/config/postConfig";
 import { I18nKey, t } from "@/i18n";
@@ -37,14 +37,5 @@ const minutes = Math.max(1, Math.ceil(wordCount / postConfig.readingUnitsPerMinu
   <IconText icon="folder">{category}</IconText>
   <IconText icon="clock">{t(I18nKey.postReadingTime, { minutes })}</IconText>
   <IconText icon="menu">{t(I18nKey.postWordCount, { count: wordCount })}</IconText>
-  {viewCountId && (
-    <IconText icon="chart">
-      <span>
-        {t(I18nKey.postViews)}{" "}
-        <span class="artalk-pv-count tabular-nums" id={viewCountId} aria-live="polite">
-          {viewCountPlaceholder}
-        </span>
-      </span>
-    </IconText>
-  )}
+  {viewCountId && <PostViewCount id={viewCountId} />}
 </div>

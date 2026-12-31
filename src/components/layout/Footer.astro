@@ -2,8 +2,10 @@
 import { footerConfig } from "@/config/footerConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { I18nKey, t } from "@/i18n";
+import { formatCopyrightYears } from "./copyright";
 
-const currentYear = new Date().getFullYear();
+const startYear = siteConfig.startDate.slice(0, 4);
+const yearRange = formatCopyrightYears(startYear);
 const credits = [
   { label: "Astro", href: "https://astro.build" },
   { label: "Misthaven", href: "https://github.com/CnBarrier404/astro-theme-misthaven" },
@@ -23,7 +25,9 @@ const credits = [
       );
     })}
   </nav>
-  <p class="m-0">{t(I18nKey.footerCopyright, { year: currentYear, owner: siteConfig.owner })}</p>
+  <p class="m-0" data-copyright-years={yearRange}>
+    {t(I18nKey.footerCopyright, { year: yearRange, owner: siteConfig.owner })}
+  </p>
   <p class="mt-1 mb-0">
     {t(I18nKey.footerPoweredBy)}{" "}
     {credits.map(({ label, href }, index) => (
@@ -41,3 +45,18 @@ const credits = [
     ))}
   </p>
 </footer>
+
+<script>
+  import { formatCopyrightYears } from "./copyright";
+
+  document.addEventListener("astro:page-load", () => {
+    const copyright = document.querySelector<HTMLElement>("[data-copyright-years]");
+    const years = copyright?.dataset.copyrightYears;
+    if (!copyright || !years) return;
+    const updated = formatCopyrightYears(years.slice(0, 4));
+    if (updated !== years) {
+      copyright.textContent = copyright.textContent.replace(years, updated);
+      copyright.dataset.copyrightYears = updated;
+    }
+  });
+</script>

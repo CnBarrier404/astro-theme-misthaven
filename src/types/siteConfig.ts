@@ -10,6 +10,7 @@ export interface FaviconConfig {
 export interface SiteConfig {
   readonly siteUrl: string;
   readonly generateOpenGraph: boolean;
+  readonly startDate: `${number}-${number}-${number}`;
   readonly title: string;
   readonly owner: string;
   readonly description: readonly string[];

@@ -16,6 +16,10 @@ export const siteConfig = {
   // OpenGraph/Twitter 社交元数据总开关，仅生产构建时生效，开启后会在构建时生成分享链接解析后的图片，推荐开启
   generateOpenGraph: false,
 
+  // 站点首次部署日期（YYYY-MM-DD），页脚使用其中的年份
+  startDate: "2026-06-19",
+
+  // 站点维护者
   owner: "CnBarrier",
 
   gravatarUrl:

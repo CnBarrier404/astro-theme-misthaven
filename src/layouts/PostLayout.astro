@@ -51,19 +51,19 @@ const readingContentId = "post-reading-content";
   <PostFloatingActions contentId={readingContentId} />
 
   <div class={articleGridClass}>
-    <div class="min-w-0 px-5 pt-3 tablet:px-12 tablet:pt-6 wide:col-start-2">
+    <div class="min-w-0 px-reading-inset pt-3 tablet:pt-6 wide:col-start-2">
       <TextLink class="min-h-10" href="/posts">
         {t(I18nKey.backToPosts)}
       </TextLink>
 
-      <article class="mt-2 wrap-anywhere tablet:mt-4" id={readingContentId}>
+      <article class="mt-compact wrap-anywhere tablet:mt-group" id={readingContentId}>
         <header>
           <h1 class="m-0 text-[1.75rem]/9 font-semibold tablet:text-4xl/11">{title}</h1>
 
-          <PostMeta class="mt-3 tablet:mt-4" post={post} viewCountId={viewCountId} />
-          {draft && <DraftBadge class="mt-3">{t(I18nKey.postDraftPreview)}</DraftBadge>}
+          <PostMeta class="mt-item tablet:mt-group" post={post} viewCountId={viewCountId} />
+          {draft && <DraftBadge class="mt-item">{t(I18nKey.postDraftPreview)}</DraftBadge>}
           {tags.length > 0 && (
-            <TagList class="mt-2" tags={tags} ariaLabel={t(I18nKey.postTagsForTitle, { title })} variant="text" />
+            <TagList class="mt-compact" tags={tags} ariaLabel={t(I18nKey.postTagsForTitle, { title })} variant="text" />
           )}
 
           {postConfig.outdatedWarning.enabled && (
@@ -80,19 +80,19 @@ const readingContentId = "post-reading-content";
           <Image
             src={cover}
             alt=""
-            class="mx-auto mt-6 block h-auto max-h-72 w-auto max-w-full rounded-md tablet:mt-8 tablet:max-h-112 wide:mt-3"
+            class="mx-auto mt-section block h-auto max-h-72 w-auto max-w-full rounded-md tablet:max-h-112"
             layout="constrained"
             priority
           />
         )}
 
         <PostImagePreview>
-          <ReadingBody class="mt-6 tablet:mt-8">
+          <ReadingBody class="mt-section">
             <slot />
           </ReadingBody>
         </PostImagePreview>
         {license && (
-          <footer class="mt-6 tablet:mt-8">
+          <footer class="mt-section">
             <p class="m-0 text-xs leading-5 text-muted">
               <IconText icon="cc">{t(I18nKey.postLicense, { license })}</IconText>
             </p>

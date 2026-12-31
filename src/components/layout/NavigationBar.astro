@@ -23,7 +23,7 @@ const navigationItems = navigationConfig.map((item) => {
 });
 ---
 
-<header class="mx-auto flex h-18 w-full max-w-site-header items-center gap-2 px-site-gutter tablet:gap-5">
+<header class="mx-auto flex h-18 w-full max-w-site-header items-center gap-compact px-site-gutter tablet:gap-5">
   <a
     class="min-w-0 truncate text-lg font-semibold text-text underline-offset-4 hover:underline tablet:shrink-0 tablet:text-xl"
     href={homeHref}
@@ -38,7 +38,7 @@ const navigationItems = navigationConfig.map((item) => {
     {navigationItems.map(({ href, icon, label, isActive }) => (
       <a
         class:list={[
-          "relative isolate inline-flex h-10 items-center gap-2 rounded-panel px-3 text-sm font-semibold whitespace-nowrap transition-colors",
+          "relative isolate inline-flex h-10 items-center gap-compact rounded-panel px-3 text-sm font-semibold whitespace-nowrap transition-colors",
           isActive
             ? "text-text underline-offset-4 hover:underline"
             : "text-text-soft hover:bg-surface-hover hover:text-text",

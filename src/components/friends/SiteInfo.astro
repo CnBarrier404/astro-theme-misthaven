@@ -7,7 +7,7 @@ import { I18nKey, t } from "@/i18n";
 const fields = getSiteInfoFields();
 ---
 
-<section class="grid content-start gap-4" aria-labelledby="friends-site-info" data-friends-site-info>
+<section class="grid content-start gap-group" aria-labelledby="friends-site-info" data-friends-site-info>
   <h3 class="m-0 text-sm font-semibold text-muted" id="friends-site-info">
     {t(I18nKey.friendsSiteInfo)}
   </h3>
@@ -15,7 +15,7 @@ const fields = getSiteInfoFields();
 
   <dl class="m-0 grid border-t border-border">
     {fields.map(({ label, value }) => (
-      <div class="flex items-center gap-3 border-b border-border py-2 last:border-b-0">
+      <div class="flex items-center gap-item border-b border-border py-2 last:border-b-0">
         <div class="grid min-w-0 flex-1 gap-1">
           <dt class="text-xs text-muted">{label}</dt>
           <dd class="m-0 truncate text-sm text-text-soft" title={value}>

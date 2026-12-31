@@ -7,7 +7,7 @@ interface Props {
   class?: string;
 }
 
-const { class: className = "px-5 py-8 tablet:px-12 tablet:py-10 tablet:pb-14" } = Astro.props;
+const { class: className = "px-reading-inset py-panel-block" } = Astro.props;
 ---
 
 <div class:list={["prose-content", className]}>

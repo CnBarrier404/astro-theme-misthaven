@@ -112,6 +112,37 @@ feature that owns it.
 - User-facing text, including `aria-label` values, comes from `src/i18n`.
 - In CSS files, use native nesting and logical properties such as `padding-inline-start` and `text-align: start`.
 
+## Spacing and alignment
+
+Use the Tailwind spacing tokens in `src/styles/theme.css`. Values below are in px at a 16px root size.
+Use the same utility across breakpoints when its token already adapts.
+
+| Token                        |    Base |  tablet |    wide | Use                                               |
+| ---------------------------- | ------: | ------: | ------: | ------------------------------------------------- |
+| `site-gutter`                |      16 |      24 |      72 | Outer edge of the site shell                      |
+| `feed-inset`                 |      20 |      32 |      32 | Hero, post list headings and card text            |
+| `reading-inset`              |      20 |      48 |      48 | Article and About content                         |
+| `compact`                    |       8 |       8 |       8 | Icon and label, title and supporting text         |
+| `item`                       |      12 |      12 |      12 | Related items within a card or menu               |
+| `group`                      |      16 |      16 |      16 | Groups of controls or related content             |
+| `section`                    |      24 |      32 |      32 | Page header clearance and section boundaries      |
+| `column`                     |      32 |      32 |      32 | Independent columns                               |
+| `feed-column`                |      20 |      20 |      20 | Post list grid and nested subgrids                |
+| `panel-block`                |      32 |      40 |      40 | Vertical padding of About sections                |
+| `page-end`                   |      48 |      64 |      64 | Main content clearance and empty states           |
+| `prose-flow` / `prose-block` | 20 / 24 | 20 / 24 | 20 / 24 | Paragraphs and lists / standalone Markdown blocks |
+
+- Center the page with `mx-auto w-page-content` and the existing narrow or wide max width. The width includes the
+  gutter calculation. Do not apply a second site gutter inside it.
+- Keep the home Hero and feed on `max-w-home-feed`. Use `<PageHeader inset>` above post lists. Align archive,
+  tag index and friends headings directly with the first column. Keep article headings and prose on one reading edge.
+- Give each gap one owner. Use parent `gap-*` for siblings. `PageHeader` supplies the space before the first list,
+  grid or empty state. Use `mt-section border-t border-border pt-section` for separated sections.
+- Keep Markdown spacing in `prose.css`. The wrapper controls the outer spacing. Preserve the heading hierarchy.
+- Use integer steps for local geometry such as 4px details, avatar overlap, timeline markers and TOC indentation.
+  Add a semantic token for recurring layout roles. Check both sides of the tablet and wide breakpoints for alignment
+  and horizontal overflow after changing a shared token.
+
 ## URL Conventions
 
 - The site enforces trailing-slash-free URLs (`trailingSlash: "never"` in `astro.config.mjs`). Every page URL must end

@@ -27,7 +27,7 @@ const links = friendsConfig.links;
 
   {links.length > 0 ? (
     <ul
-      class="mt-4 mb-0 grid list-none grid-cols-1 gap-x-8 p-0 tablet:mt-5 tablet:grid-cols-2 wide:grid-cols-3"
+      class="m-0 grid list-none grid-cols-1 gap-x-column p-0 tablet:grid-cols-2 wide:grid-cols-3"
       role="list"
       aria-label={t(I18nKey.friendsList)}
     >
@@ -42,22 +42,22 @@ const links = friendsConfig.links;
   )}
 
   <section
-    class="mt-8 grid grid-cols-1 gap-8 border-t border-border pt-8 tablet:mt-10 wide:grid-cols-2 wide:gap-10"
+    class="mt-section grid grid-cols-1 gap-section border-t border-border pt-section wide:grid-cols-2"
     aria-labelledby="friends-apply"
   >
     <div class="min-w-0">
-      <h2 class="m-0 flex items-center gap-3 text-2xl font-semibold" id="friends-apply">
+      <h2 class="m-0 flex items-center gap-item text-2xl font-semibold" id="friends-apply">
         <span class="grid size-10 place-items-center rounded-full bg-surface-hover text-text-soft" aria-hidden="true">
           <Icon name="link" size={18} />
         </span>
         {t(I18nKey.friendsApply)}
       </h2>
-      <ReadingBody class="mt-4 max-w-prose">
+      <ReadingBody class="mt-group max-w-prose">
         <slot />
       </ReadingBody>
     </div>
     <SiteInfo />
   </section>
 
-  <CommentSection class="mt-8 border-t border-border pt-8 tablet:mt-10" pageKey="/friends" pageTitle={title} />
+  <CommentSection class="mt-section border-t border-border pt-section" pageKey="/friends" pageTitle={title} />
 </BaseLayout>

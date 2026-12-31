@@ -11,7 +11,10 @@ interface Props {
 const { tags, ariaLabel, class: className, variant = "pill" } = Astro.props;
 ---
 
-<div class:list={["flex flex-wrap", variant === "text" ? "gap-x-4" : "gap-2", className]} aria-label={ariaLabel}>
+<div
+  class:list={["flex flex-wrap", variant === "text" ? "gap-x-group" : "gap-compact", className]}
+  aria-label={ariaLabel}
+>
   {tags.map((tag) => (
     <a
       class:list={[

@@ -23,14 +23,14 @@ const cover = await resolvePostCover(post);
 
 <article
   class:list={[
-    "group relative flex flex-col gap-3 px-5 pb-6 tablet:col-span-full tablet:grid tablet:grid-cols-subgrid tablet:gap-x-5 tablet:p-0",
-    cover ? "pt-5" : "pt-6",
+    "group relative flex flex-col gap-item px-feed-inset pb-section tablet:col-span-full tablet:grid tablet:grid-cols-subgrid tablet:gap-x-feed-column tablet:p-0",
+    cover ? "pt-feed-inset" : "pt-section",
   ]}
 >
   <div
     class:list={[
-      "flex min-w-0 flex-col gap-3 tablet:grid tablet:min-h-56 tablet:grid-cols-subgrid tablet:content-center tablet:gap-x-5 tablet:py-7 tablet:ps-8",
-      cover ? "tablet:col-span-4" : "tablet:col-span-full tablet:pe-8",
+      "flex min-w-0 flex-col gap-item tablet:grid tablet:min-h-56 tablet:grid-cols-subgrid tablet:content-center tablet:gap-x-feed-column tablet:py-section tablet:ps-feed-inset",
+      cover ? "tablet:col-span-4" : "tablet:col-span-full tablet:pe-feed-inset",
     ]}
   >
     <h2 class="m-0 text-lg leading-7 font-semibold tablet:col-span-full tablet:text-post-card-title">
@@ -44,7 +44,7 @@ const cover = await resolvePostCover(post);
     </h2>
 
     <div
-      class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted tablet:col-span-full tablet:grid tablet:grid-cols-subgrid"
+      class="flex flex-wrap items-center gap-x-feed-column gap-y-1 text-sm text-muted tablet:col-span-full tablet:grid tablet:grid-cols-subgrid"
       aria-label={t(I18nKey.postInformation)}
     >
       <IconText icon="calendar">

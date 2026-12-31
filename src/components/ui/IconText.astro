@@ -10,7 +10,7 @@ interface Props {
 const { icon, class: className } = Astro.props;
 ---
 
-<span class:list={["inline-flex items-center gap-2", className]}>
+<span class:list={["inline-flex items-center gap-compact", className]}>
   <Icon name={icon} size={15} />
   <slot />
 </span>

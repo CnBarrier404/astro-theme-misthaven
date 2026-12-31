@@ -7,8 +7,8 @@
   navigation: auto;
 }
 
-[data-page-content] {
-  view-transition-name: page-content;
+[data-site-header] {
+  view-transition-name: site-header;
 }
 
 [data-navigation-indicator] {
@@ -20,13 +20,18 @@
 }
 
 /* A theme change reveals the whole page at once, so nothing may leave the root snapshot. */
-:root.theme-transition :is([data-page-content], [data-navigation-indicator], [data-navigation-content]) {
+:root.theme-transition :is([data-site-header], [data-navigation-indicator], [data-navigation-content]) {
   view-transition-name: none;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Crossfade the viewport, keeping each page's hero height and scroll position intact. */
+::view-transition-old(root) {
   animation: none;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 150ms ease-out both;
+  mix-blend-mode: normal;
 }
 
 :root.theme-transition::view-transition-old(root) {
@@ -38,59 +43,46 @@
   animation: theme-reveal 420ms var(--ease-soft) both;
 }
 
-::view-transition-group(navigation-indicator) {
+::view-transition-group(site-header) {
   z-index: 1;
+  animation: none;
+}
+
+::view-transition-group(navigation-indicator) {
+  z-index: 2;
   animation-duration: 260ms;
   animation-timing-function: var(--ease-soft);
 }
 
 ::view-transition-group(navigation-content) {
-  z-index: 2;
+  z-index: 3;
   animation: none;
 }
 
+::view-transition-new(site-header),
 ::view-transition-old(navigation-indicator),
 ::view-transition-new(navigation-indicator),
 ::view-transition-new(navigation-content) {
   animation: none;
 }
 
+::view-transition-old(site-header),
 ::view-transition-old(navigation-content) {
   opacity: 0;
   animation: none;
 }
 
-::view-transition-group(page-content) {
-  animation: none;
-}
-
-::view-transition-old(page-content) {
-  animation: page-fade-out 140ms ease-out both;
-}
-
-::view-transition-new(page-content) {
-  animation: page-fade-in 280ms var(--ease-soft) 60ms both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(page-content),
-  ::view-transition-new(page-content),
+  ::view-transition-new(root),
   ::view-transition-group(navigation-indicator),
   :root.theme-transition::view-transition-new(root) {
     animation: none;
   }
 }
 
-@keyframes page-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes page-fade-in {
   from {
     opacity: 0;
-    translate: 0 6px;
   }
 }
 

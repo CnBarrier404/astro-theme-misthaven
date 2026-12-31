@@ -10,15 +10,13 @@ interface Props {
   ariaLabel: string;
   class?: string;
   id?: string;
-  limit?: number;
 }
 
-const { posts, ariaLabel, class: className, id, limit = posts.length } = Astro.props;
+const { posts, ariaLabel, class: className, id } = Astro.props;
 ---
 
 <post-list
   class="contents"
-  data-limit={limit}
   data-view-server={isCommentViewCountEnabled ? commentConfig.server : undefined}
   data-view-site={isCommentViewCountEnabled ? siteConfig.title : undefined}
   id={id}
@@ -26,17 +24,13 @@ const { posts, ariaLabel, class: className, id, limit = posts.length } = Astro.p
   <ol
     role="list"
     class:list={[
-      "m-0 list-none overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(26%,20rem)] tablet:gap-x-5 wide:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(32%,24rem)] [&>li+li:not([hidden])]:border-t [&>li]:border-border",
+      "m-0 list-none overflow-hidden p-0 tablet:grid tablet:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(26%,20rem)] tablet:gap-x-feed-column wide:grid-cols-[max-content_fit-content(10rem)_max-content_minmax(0,1fr)_min(32%,24rem)] [&>li+li]:border-t [&>li]:border-border",
       className,
     ]}
     aria-label={ariaLabel}
   >
-    {posts.map((post, index) => (
-      <li
-        class="tablet:col-span-full tablet:grid tablet:grid-cols-subgrid"
-        data-post-path={getPostHref(post)}
-        hidden={index >= limit}
-      >
+    {posts.map((post) => (
+      <li class="tablet:col-span-full tablet:grid tablet:grid-cols-subgrid" data-post-path={getPostHref(post)}>
         <PostCard post={post} />
       </li>
     ))}

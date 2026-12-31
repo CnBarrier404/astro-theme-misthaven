@@ -2,15 +2,21 @@
 interface Props {
   title: string;
   intro: string;
+  inset?: boolean;
 }
 
-const { title, intro } = Astro.props;
+const { title, intro, inset = false } = Astro.props;
 ---
 
-<header class="flex flex-col items-start gap-4 pt-4 pb-2 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-6 tablet:pt-8">
+<header
+  class:list={[
+    "flex flex-col items-start gap-group pt-group pb-section tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-6 tablet:pt-section",
+    inset && "px-feed-inset",
+  ]}
+>
   <div class="min-w-0">
     <h1 class="m-0 text-page-title font-semibold">{title}</h1>
-    <p class="mt-2 mb-0 text-sm leading-6 text-muted">{intro}</p>
+    <p class="mt-compact mb-0 text-sm leading-6 text-muted">{intro}</p>
   </div>
   <slot />
 </header>

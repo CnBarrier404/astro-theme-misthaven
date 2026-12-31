@@ -36,10 +36,13 @@ const faviconLinks = siteConfig.favicon.filter(({ src }) => src.trim());
     <ClientRouter fallback="animate" />
   </head>
   <body>
-    <div class="flex min-h-screen flex-col">
-      <NavigationBar />
+    <div class="flex min-h-screen isolate flex-col">
+      <div class="relative z-10" data-site-header>
+        <NavigationBar />
+      </div>
+      <slot name="hero" />
 
-      <main class="mt-1 w-full flex-1 pb-12 tablet:mt-2 tablet:pb-16" data-page-content>
+      <main class="mt-1 w-full flex-1 pb-page-end tablet:mt-compact">
         <div
           class:list={[
             "mx-auto w-page-content",

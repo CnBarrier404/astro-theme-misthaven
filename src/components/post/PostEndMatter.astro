@@ -20,7 +20,7 @@ const hasNavigation = neighbors.some(({ post }) => post !== undefined);
 
 {hasNavigation && (
   <nav
-    class:list={["grid grid-cols-1 gap-3 tablet:grid-cols-2 tablet:gap-8", articleSectionDividerClass]}
+    class:list={["grid grid-cols-1 gap-item tablet:grid-cols-2 tablet:gap-column", articleSectionDividerClass]}
     aria-label={t(I18nKey.postNavigation)}
   >
     {neighbors.map(
@@ -28,7 +28,7 @@ const hasNavigation = neighbors.some(({ post }) => post !== undefined);
         post && (
           <a
             class:list={[
-              "group flex min-h-14 min-w-0 items-start gap-3",
+              "group flex min-h-14 min-w-0 items-start gap-item",
               next && "tablet:col-start-2 tablet:justify-end tablet:text-end",
             ]}
             href={getPostHref(post)}

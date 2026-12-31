@@ -3,41 +3,30 @@ import ThemedImage from "@/components/ui/ThemedImage.astro";
 
 interface Props {
   title: string;
-  subTitle: string;
-  description: readonly string[];
+  description: string;
   imageLightSrc: ImageMetadata | null;
   imageDarkSrc: ImageMetadata | null;
 }
 
-const { title, subTitle, description, imageLightSrc, imageDarkSrc } = Astro.props;
+const { title, description, imageLightSrc, imageDarkSrc } = Astro.props;
 ---
 
-<section
-  class="relative overflow-hidden rounded-panel border border-border/75 bg-hero after:absolute after:inset-0 after:bg-hero-mobile tablet:flex tablet:min-h-112 tablet:items-center tablet:after:bg-hero-wide"
-  aria-labelledby="hero-title"
+<div
+  class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[50vh] overflow-hidden mask-b-from-50% mask-b-to-100%"
+  aria-hidden="true"
 >
   <ThemedImage
-    class="absolute inset-0 size-full object-cover object-center tablet:object-[center_48%]"
+    class="absolute inset-y-0 start-0 h-full w-5/4 max-w-none object-cover object-left"
     light={imageLightSrc}
     dark={imageDarkSrc}
     priority
   />
-  <div class="relative z-10 w-full px-5 pt-24 pb-5 tablet:w-3/5 tablet:px-[6.8%] tablet:py-15">
-    <h1 class="m-0 text-2xl/8 font-extrabold text-text tablet:text-hero-wide" id="hero-title">
-      <span class="relative inline bg-title-highlight bg-[length:100%_0.4375rem] bg-[position:0_93%] bg-no-repeat tablet:inline-block tablet:bg-none tablet:after:absolute tablet:after:bottom-2 tablet:after:left-0 tablet:after:-z-10 tablet:after:h-2 tablet:after:w-full tablet:after:rounded-panel tablet:after:bg-coral/60">
-        {title}
-      </span>
+</div>
+<div class="mx-auto w-page-content max-w-content-wide">
+  <div class="mx-auto max-w-home-feed px-feed-inset pt-5 pb-10 tablet:pt-12 tablet:pb-16">
+    <h1 class="relative m-0 w-fit text-3xl font-extrabold text-text after:absolute after:inset-x-0 after:bottom-1 after:-z-10 after:h-1 after:-rotate-1 after:rounded-full after:bg-coral/60 tablet:text-hero-wide tablet:after:bottom-2 tablet:after:h-2">
+      {title}
     </h1>
-    <p class="mt-1 mb-0 text-lg leading-6 font-medium text-text-soft tablet:mt-3 tablet:text-3xl tablet:leading-normal">
-      {subTitle}
-    </p>
-    <p class="mt-3 mb-0 max-w-lg text-sm leading-6 text-text-soft tablet:mt-6 tablet:max-w-2xl tablet:text-lg tablet:leading-7">
-      {description.map((line, index) => (
-        <>
-          {line}
-          {index < description.length - 1 && <br />}
-        </>
-      ))}
-    </p>
+    <p class="mt-item mb-0 max-w-lg text-sm/6 text-balance text-text-soft tablet:text-base/7">{description}</p>
   </div>
-</section>
+</div>

@@ -13,15 +13,15 @@ const pageDescription = t(I18nKey.postsPageDescription, { owner: siteConfig.owne
 ---
 
 <BaseLayout title={`${t(I18nKey.navigationPosts)} · ${siteConfig.title}`} description={pageDescription}>
-  <PageHeader title={t(I18nKey.navigationPosts)} intro={t(I18nKey.postsPageIntro)}>
-    <div class="flex flex-none items-center gap-4">
+  <PageHeader inset title={t(I18nKey.navigationPosts)} intro={t(I18nKey.postsPageIntro)}>
+    <div class="flex flex-none items-center gap-group">
       <p class="m-0 text-sm text-muted">{t(I18nKey.postsCount, { count: posts.length })}</p>
       <PostSort targetId="posts-page-list" />
     </div>
   </PageHeader>
 
   {posts.length > 0 ? (
-    <PostList class="mt-4 tablet:mt-5" id="posts-page-list" posts={posts} ariaLabel={t(I18nKey.postsList)} />
+    <PostList id="posts-page-list" posts={posts} ariaLabel={t(I18nKey.postsList)} />
   ) : (
     <EmptyState icon="article">{t(I18nKey.noPublishedPosts)}</EmptyState>
   )}

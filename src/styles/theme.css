@@ -64,29 +64,30 @@
   --container-site-header: 1700px;
   --container-content-wide: calc(var(--container-site-header) - 2 * var(--spacing-site-gutter-wide));
   --container-content-narrow: 65rem;
+  /* Keep the original article column's 80% share after the 1.5rem gutter on large screens. */
+  --container-home-feed: max(var(--container-content-narrow), (100% - 1.5rem) * 0.8);
   /* Reserve the original 8rem outer inset, 36rem of side columns, and 4rem of gaps. */
   --container-article-column: min(var(--container-content-narrow), 100vi - 48rem);
+
+  /* Component rhythm and responsive layout insets. */
+  --spacing-compact: 0.5rem;
+  --spacing-item: 0.75rem;
+  --spacing-group: 1rem;
+  --spacing-section: 1.5rem;
+  --spacing-prose-flow: 1.25rem;
+  --spacing-prose-block: 1.5rem;
+  --spacing-column: 2rem;
+  --spacing-feed-column: 1.25rem;
+  --spacing-feed-inset: 1.25rem;
+  --spacing-reading-inset: 1.25rem;
+  --spacing-panel-block: 2rem;
+  --spacing-page-end: 3rem;
 
   --spacing-site-gutter: 1rem;
   --spacing-site-gutter-wide: 4.5rem;
   --spacing-page-content: calc(100% - 2 * var(--spacing-site-gutter));
 
-  --background-image-hero-mobile: linear-gradient(
-    to bottom,
-    transparent 50%,
-    color-mix(in srgb, var(--color-hero) 84%, transparent) 66%,
-    color-mix(in srgb, var(--color-hero) 96%, transparent) 80%
-  );
-  --background-image-hero-wide: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-hero) 98%, transparent) 0%,
-    color-mix(in srgb, var(--color-hero) 94%, transparent) 27%,
-    color-mix(in srgb, var(--color-hero) 52%, transparent) 48%,
-    color-mix(in srgb, var(--color-hero) 2%, transparent) 69%
-  );
-  --background-image-title-highlight: linear-gradient(rgba(238, 135, 139, 0.62), rgba(238, 135, 139, 0.62));
-
-  --text-hero-wide: clamp(2.75rem, 3.5vw, 3.5rem);
+  --text-hero-wide: clamp(2.25rem, 3.5vw, 2.75rem);
   --text-hero-wide--line-height: 1.42;
   --text-page-title: clamp(1.625rem, 3vw, 2.125rem);
   --text-page-title--line-height: 1.35;
@@ -101,6 +102,11 @@
     @variant tablet {
       --panel-radius: 1rem;
       --spacing-site-gutter: 1.5rem;
+      --spacing-section: 2rem;
+      --spacing-feed-inset: 2rem;
+      --spacing-reading-inset: 3rem;
+      --spacing-panel-block: 2.5rem;
+      --spacing-page-end: 4rem;
     }
 
     @variant wide {
@@ -147,6 +153,5 @@
     --color-shadow: rgba(0, 0, 0, 0.42);
     --color-spoiler-particle: rgba(245, 243, 239, 0.98);
     --color-spoiler-particle-soft: rgba(207, 204, 198, 0.86);
-    --background-image-title-highlight: linear-gradient(rgba(221, 133, 136, 0.48), rgba(221, 133, 136, 0.48));
   }
 }

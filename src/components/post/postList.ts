@@ -34,28 +34,24 @@ export class PostListElement extends HTMLElement {
     const list = this.#list;
     if (!list) return;
 
-    const limit = Number(this.dataset.limit ?? this.#items.length);
     this.#items.forEach((item) => this.#animations.get(item)?.cancel());
     const reducedMotion = prefersReducedMotion();
     const previous = new Map<HTMLElement, DOMRect>();
     if (!reducedMotion) {
       for (const item of this.#items) {
-        if (!item.hidden) previous.set(item, item.getBoundingClientRect());
+        previous.set(item, item.getBoundingClientRect());
       }
     }
 
     const items =
       mode === "latest" ? this.#items : this.#items.toSorted((left, right) => this.#views(right) - this.#views(left));
 
-    items.forEach((item, index) => {
-      item.hidden = index >= limit;
-      list.append(item);
-    });
+    items.forEach((item) => list.append(item));
 
     if (!reducedMotion) {
       const easing = getSoftEasing();
       for (const item of items) {
-        if (!item.hidden) this.#animateItem(item, previous.get(item), easing);
+        this.#animateItem(item, previous.get(item), easing);
       }
     }
   }

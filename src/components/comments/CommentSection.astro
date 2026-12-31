@@ -29,14 +29,14 @@ const { pageKey, pageTitle, viewCountId, class: className } = Astro.props;
     data-view-count-id={viewCountId}
   >
     <section class={className} aria-labelledby="comments-title">
-      <header class="mb-6">
+      <header class="mb-section">
         <h2 class="m-0 text-xl font-semibold" id="comments-title">
           {t(I18nKey.commentsTitle)}
         </h2>
-        <p class="mt-2 mb-0 text-sm leading-6 text-warning" data-comment-read-only-notice hidden>
+        <p class="mt-compact mb-0 text-sm leading-6 text-warning" data-comment-read-only-notice hidden>
           {t(I18nKey.commentsReadOnly)}
         </p>
-        <p class="mt-2 mb-0 text-sm leading-6 text-draft" role="status" data-comment-status hidden></p>
+        <p class="mt-compact mb-0 text-sm leading-6 text-draft" role="status" data-comment-status hidden></p>
       </header>
       <div data-artalk-container></div>
     </section>

@@ -1,0 +1,36 @@
+---
+import IconText from "@/components/ui/IconText.astro";
+import { siteConfig } from "@/config/siteConfig";
+import { I18nKey, t } from "@/i18n";
+import { formatPostDate } from "@/utils/postDates";
+import { countPostWords, getLatestUpdate, getVisiblePosts } from "@/utils/posts";
+
+const posts = await getVisiblePosts();
+const numberFormat = new Intl.NumberFormat(siteConfig.lang);
+const totalWords = posts.reduce((total, post) => total + countPostWords(post), 0);
+const latestUpdate = getLatestUpdate(posts);
+const stats: { value: string; icon: "article" | "pen" | "history"; label: string }[] = [
+  { value: numberFormat.format(posts.length), icon: "article", label: t(I18nKey.statsPosts) },
+  { value: numberFormat.format(totalWords), icon: "pen", label: t(I18nKey.statsWords) },
+];
+
+if (latestUpdate) {
+  stats.push({ value: formatPostDate(latestUpdate), icon: "history", label: t(I18nKey.statsLastUpdated) });
+}
+---
+
+<section class="border-t border-border px-reading-inset py-panel-block" aria-labelledby="stats-title">
+  <h2 class="m-0 text-sm font-semibold tablet:text-base" id="stats-title">
+    {t(I18nKey.siteOverview)}
+  </h2>
+  <dl class="mt-group mb-0 grid gap-compact tablet:grid-cols-3 tablet:gap-column">
+    {stats.map((stat) => (
+      <div class="flex items-center justify-between gap-item text-sm">
+        <dt class="text-text-soft">
+          <IconText icon={stat.icon}>{stat.label}</IconText>
+        </dt>
+        <dd class="m-0 font-medium tabular-nums">{stat.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

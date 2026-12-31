@@ -22,10 +22,10 @@ const pageDescription = t(I18nKey.tagsPageDescription, { owner: siteConfig.owner
   </PageHeader>
 
   {tags.length > 0 ? (
-    <div class="mt-4 grid grid-cols-1 gap-x-10 gap-y-8 tablet:mt-5 tablet:grid-cols-2">
+    <div class="grid grid-cols-1 gap-x-column gap-y-section tablet:grid-cols-2">
       {tags.map(({ name, posts }, index) => (
         <section aria-labelledby={`tag-${index}`}>
-          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+          <div class="flex items-baseline justify-between gap-item border-b border-border pb-2">
             <h2 class="m-0 min-w-0 text-base font-semibold wrap-anywhere" id={`tag-${index}`}>
               <a class="underline-offset-4 hover:underline" href={getTagHref(name)}>
                 {name}
@@ -34,11 +34,11 @@ const pageDescription = t(I18nKey.tagsPageDescription, { owner: siteConfig.owner
             <span class="flex-none text-xs text-muted">{formatPostCount(posts.length)}</span>
           </div>
 
-          <ul class="mt-2 mb-0 list-none p-0">
+          <ul class="mt-compact mb-0 list-none p-0">
             {posts.slice(0, previewSize).map((post) => (
               <li>
                 <a
-                  class="group -mx-2 flex min-h-10 items-baseline gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-surface-hover"
+                  class="group -mx-2 flex min-h-10 items-baseline gap-item rounded-md px-2 py-2 text-sm transition-colors hover:bg-surface-hover"
                   href={getPostHref(post)}
                 >
                   <time class="flex-none text-muted tabular-nums" datetime={post.data.publishedAt.toISOString()}>
@@ -53,7 +53,7 @@ const pageDescription = t(I18nKey.tagsPageDescription, { owner: siteConfig.owner
           </ul>
 
           {posts.length > previewSize && (
-            <TextLink class="mt-2" href={getTagHref(name)}>
+            <TextLink class="mt-compact" href={getTagHref(name)}>
               {t(I18nKey.viewAllPosts)}
             </TextLink>
           )}

@@ -42,7 +42,7 @@ const menuId = "mobile-navigation";
 >
   {items.map(({ href, label, icon, isActive }) => (
     <a
-      class="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap text-text-soft transition-colors hover:bg-surface-hover hover:text-text focus-visible:-outline-offset-2 aria-[current=page]:bg-surface-selected aria-[current=page]:text-text aria-[current=page]:hover:underline"
+      class="flex min-h-10 w-full items-center gap-item rounded-lg px-item py-compact text-sm font-semibold whitespace-nowrap text-text-soft transition-colors hover:bg-surface-hover hover:text-text focus-visible:-outline-offset-2 aria-[current=page]:bg-surface-selected aria-[current=page]:text-text aria-[current=page]:hover:underline"
       href={href}
       aria-current={isActive ? "page" : undefined}
     >

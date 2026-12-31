@@ -23,17 +23,17 @@ const pageDescription = t(I18nKey.archivePageDescription, { owner: siteConfig.ow
   </PageHeader>
 
   {years.length > 0 ? (
-    <div class="mt-4 grid gap-6 tablet:mt-5 tablet:gap-8" aria-label={t(I18nKey.archiveTimeline)} role="region">
+    <div class="grid gap-section" aria-label={t(I18nKey.archiveTimeline)} role="region">
       {years.map(({ year, posts: yearPosts }) => (
-        <section class="border-t border-border pt-5 tablet:pt-6" aria-labelledby={`archive-year-${year}`}>
-          <div class="flex items-baseline justify-between gap-3">
+        <section class="border-t border-border pt-section" aria-labelledby={`archive-year-${year}`}>
+          <div class="flex items-baseline justify-between gap-item">
             <h2 class="m-0 text-2xl font-semibold tabular-nums" id={`archive-year-${year}`}>
               {year}
             </h2>
             <span class="text-xs text-muted">{formatPostCount(yearPosts.length)}</span>
           </div>
 
-          <ol class="mt-4 mb-0 ms-1 list-none border-s border-border-strong p-0">
+          <ol class="mt-group mb-0 ms-1 list-none border-s border-border-strong p-0">
             {yearPosts.map((post) => {
               const date = formatPostDate(post.data.publishedAt);
 
@@ -41,7 +41,7 @@ const pageDescription = t(I18nKey.archivePageDescription, { owner: siteConfig.ow
                 <li class="relative">
                   <span class="absolute top-5 -start-1 size-2 rounded-full bg-border-strong" aria-hidden="true" />
                   <a
-                    class="group ms-4 flex min-h-10 flex-col gap-1 rounded-md px-3 py-3 transition-colors hover:bg-surface-hover tablet:flex-row tablet:items-center tablet:gap-4"
+                    class="group ms-4 flex min-h-10 flex-col gap-1 rounded-md px-3 py-3 transition-colors hover:bg-surface-hover tablet:flex-row tablet:items-center tablet:gap-group"
                     href={getPostHref(post)}
                   >
                     <time
@@ -50,7 +50,7 @@ const pageDescription = t(I18nKey.archivePageDescription, { owner: siteConfig.ow
                     >
                       {date.slice(5)}
                     </time>
-                    <span class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                    <span class="flex min-w-0 flex-1 flex-wrap items-center gap-compact">
                       <span class="leading-6 font-medium wrap-anywhere underline-offset-4 group-hover:underline">
                         {post.data.title}
                       </span>
